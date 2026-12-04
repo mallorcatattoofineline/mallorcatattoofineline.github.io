@@ -99,6 +99,11 @@ h1{font:400 clamp(40px,11vw,58px)/1.05 "Herr Von Muellerhoff",cursive;margin:10p
 @keyframes vglint{0%{fill:#fff;filter:drop-shadow(0 0 3px #fff)}100%{fill:#7d3434;filter:none}}
 /* frase secreta: tinta holográfica que solo aparece al inclinar la tarjeta */
 .face .hsec{opacity:var(--tv,0)}
+/* sello holográfico de autenticidad: la isla en plata que se vuelve arcoíris al inclinar */
+.face .hmark{position:absolute;right:5.5%;bottom:7%;width:11.5%;aspect-ratio:1;pointer-events:none;-webkit-mask:var(--isle) center/contain no-repeat;mask:var(--isle) center/contain no-repeat}
+.face .hmark::before,.face .hmark::after{content:"";position:absolute;inset:0}
+.face .hmark::before{background:linear-gradient(calc(115deg + var(--hx,0)*1deg),#b9b1b3,#fbf8f8 45%,#a79ea1 70%,#f2eeee)}
+.face .hmark::after{background:linear-gradient(calc(115deg + var(--hx,0)*2deg),#e0306f,#f08a12 20%,#e8d13a 35%,#16b48a 50%,#1c86e8 68%,#7a43e6 85%,#e0306f);opacity:var(--tv,0)}
 /* reverso del sobre: lo primero que ve el cliente; al tocarlo se da la vuelta (y ese toque activa el sonido) */
 .eback{position:absolute;inset:0;z-index:12;border-radius:2px;background:linear-gradient(160deg,#fffdfb,#f3e9e6 70%,#ece0dc);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .eback svg{position:absolute;inset:0;width:100%;height:100%}
@@ -506,12 +511,12 @@ function cardHTML(d){
  const l=C[d.l];
  const vals=`<g font-family="Cormorant Garamond,serif" font-style="italic" font-weight="500" font-size="15" fill="#7d3434"><text class="vT" y="104.8"></text><text class="vF" y="133.1"></text><text class="vA" y="161.3"></text></g>`;
  if(!l)return `<div class="inner">
-  <div class="face f"><img src="img/card-front.webp" alt="A gift for you" draggable="false"><svg viewBox="0 0 336 192">${secSVG(d)}</svg><i class="foil"></i><i class="glare"></i></div>
+  <div class="face f"><img src="img/card-front.webp" alt="A gift for you" draggable="false"><svg viewBox="0 0 336 192"></svg><i class="hmark" aria-hidden="true"></i><i class="foil"></i><i class="glare"></i></div>
   <div class="face b"><img src="img/card-back.webp" alt="" draggable="false"><svg viewBox="0 0 336 192">${vals}${HOLO}</svg><i class="foil"></i><i class="glare"></i></div></div>`;
  return `<div class="inner">
   <div class="face f"><img src="img/card-front-blank.webp" alt="" draggable="false"><svg viewBox="0 0 336 192" aria-label="${esc(l.caps)} ${esc(l.scr)}">
    <text x="${l.cx}" y="88" text-anchor="middle" font-family="Bodoni Moda,serif" font-size="${l.cs}" font-weight="500" fill="#fffbf7" textLength="${l.cl}" lengthAdjust="spacingAndGlyphs">${esc(l.caps)}</text>
-   <text x="${l.sx}" y="121" text-anchor="middle" font-family="Herr Von Muellerhoff,cursive" font-size="${l.ss}" fill="#be6262" stroke="#be6262" stroke-width=".35" textLength="${l.sl}" lengthAdjust="spacingAndGlyphs">${esc(l.scr)}</text>${secSVG(d)}</svg><i class="foil"></i><i class="glare"></i></div>
+   <text x="${l.sx}" y="121" text-anchor="middle" font-family="Herr Von Muellerhoff,cursive" font-size="${l.ss}" fill="#be6262" stroke="#be6262" stroke-width=".35" textLength="${l.sl}" lengthAdjust="spacingAndGlyphs">${esc(l.scr)}</text></svg><i class="hmark" aria-hidden="true"></i><i class="foil"></i><i class="glare"></i></div>
   <div class="face b"><img src="img/card-back-blank.webp" alt="" draggable="false"><svg viewBox="0 0 336 192">
    <text x="166" y="58" text-anchor="middle" font-family="Herr Von Muellerhoff,cursive" font-size="50" fill="#be6262" stroke="#be6262" stroke-width=".3" textLength="${l.tl}" lengthAdjust="spacingAndGlyphs">${esc(l.title)}</text>
    <g font-family="Cormorant Garamond,serif" font-weight="500" font-size="13.4" fill="#545454"><text class="lT" x="66.8" y="104.4">${esc(l.lab[0])}</text><text class="lF" x="66.8" y="132.7">${esc(l.lab[1])}</text><text class="lA" x="66.8" y="160.9">${esc(l.lab[2])}</text></g>${vals}${HOLO}</svg><i class="foil"></i><i class="glare"></i></div></div>`;
@@ -735,7 +740,7 @@ function interact(slot,inner){
  /* física de muelle: la tarjeta se hunde bajo el dedo, rebota al soltar y gira con un deslizamiento */
  let base=0,b=0,bv=0,rx=0,ry=0,vx=0,vy=0,trx=0,tryy=0,lift=0,down=null,moved=false,hist=[],t0=performance.now(),mx=50,my=50;
  const faces=[...slot.querySelectorAll('.face')];let secDone=false;
- const secret=()=>{const e=slot.querySelector('.face.f .hsec');if(!e)return;const b=e.getBoundingClientRect();if(b.width){flares(b.left+b.width/2,b.top+b.height/2,3,40);glitter(b.left+b.width/2,b.top+b.height/2,12,80)}feel(8);cue('secret',{vol:.34})};
+ const secret=()=>{const e=slot.querySelector('.face.f .hmark');if(!e)return;const b=e.getBoundingClientRect();if(b.width){flares(b.left+b.width/2,b.top+b.height/2,3,40);glitter(b.left+b.width/2,b.top+b.height/2,12,80)}feel(8);cue('secret',{vol:.34})};
  function aim(e){const r=slot.getBoundingClientRect();const px=Math.max(-.65,Math.min(.65,(e.clientX-r.left)/r.width-.5)),py=Math.max(-.65,Math.min(.65,(e.clientY-r.top)/r.height-.5));tryy=px*36;trx=-py*30;mx=50+px*100;my=50+py*100}
  function frame(t){
   const k=(t-t0)/1000,idle=!down;
