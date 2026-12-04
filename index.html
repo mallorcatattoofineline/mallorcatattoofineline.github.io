@@ -77,6 +77,11 @@ h1{font:400 clamp(40px,11vw,58px)/1.05 "Herr Von Muellerhoff",cursive;margin:10p
 
 .env::after{content:"";position:absolute;inset:0;border-radius:2px;box-shadow:0 0 26px 6px rgba(255,205,212,.55);animation:pls 2.4s ease-in-out infinite;pointer-events:none}
 .env.ready::after{display:none}
+.env:not(.ready) .strip{visibility:hidden}
+/* reverso del sobre: lo primero que ve el cliente; al tocarlo se da la vuelta (y ese toque activa el sonido) */
+.eback{position:absolute;inset:0;z-index:12;border-radius:2px;background:linear-gradient(160deg,#fffdfb,#f3e9e6 70%,#ece0dc);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.eback svg{position:absolute;inset:0;width:100%;height:100%}
+.eback .seal{position:absolute;left:50%;top:54.8%;width:15%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle at 38% 32%,#c0282f,#8e0d14 62%,#6c070d);box-shadow:0 2px 5px rgba(80,0,10,.35),inset 0 0 0 2px rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font:400 clamp(9px,2.6vw,13px)/1 Italiana,serif;letter-spacing:.14em;padding-left:.14em;color:#ffe9e9;font-style:normal}
 .env:not(.ready) .finger{display:none}
 .back{top:0;height:100%;background:linear-gradient(#e6dcda,#fffdfb 40%);border-radius:2px}
 .stub{top:0;height:6.613%;display:block}
@@ -484,7 +489,7 @@ function gift(d){
   <h1>${esc(L.h)}</h1><div class="sub">${esc(L.s)}</div></div>
   <div class="stage" id="stage">
    <div class="rays" id="rays"></div><div class="halo" id="halo"></div>
-   <div class="env ready" id="env">
+   <div class="env" id="env">
     <div class="back"></div><img class="stub" src="img/stub.webp" alt="" draggable="false"><div class="glow" id="glow"></div>
     <div class="card" id="card">${cardHTML(d)}</div>
     <img class="front" src="img/front.webp" alt="Mallorca Tattoo Fineline · Gift Card" draggable="false">
@@ -494,8 +499,9 @@ function gift(d){
     <div class="strip pulse" id="strip" role="button" tabindex="0" aria-label="${esc(L.hint)}"><div class="tabk">›</div><img src="img/strip.webp" alt="" draggable="false"><i class="perf t"></i><i class="perf b"></i></div>
     <div class="piece" id="piece"><div class="tabk">›</div><img src="img/strip.webp" alt=""></div>
     <div class="tip" id="tip"></div><div class="finger" id="finger"></div>
+    <div class="eback" id="eback" role="button" tabindex="0" aria-label="${esc(L.start)}"><svg viewBox="0 0 100 62" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,0 50,34 100,0" fill="none" stroke="rgba(90,30,30,.16)" stroke-width="1" vector-effect="non-scaling-stroke"/><polyline points="0,62 41,29" fill="none" stroke="rgba(90,30,30,.10)" stroke-width="1" vector-effect="non-scaling-stroke"/><polyline points="100,62 59,29" fill="none" stroke="rgba(90,30,30,.10)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><i class="seal" aria-hidden="true">MTF</i></div>
    </div>
-   <div class="hint" id="hint">${esc(L.hint)}</div>
+   <div class="hint" id="hint">${esc(L.start)}</div>
   </div>
   <section class="result" id="res" aria-live="polite">
    <p class="tap">${esc(L.tap)}</p>
@@ -520,7 +526,7 @@ function gift(d){
 function reset(){app.className='';for(const u of [regUnsub,staffUnsub])if(u)try{u()}catch(e){}regUnsub=staffUnsub=null;SFX.stopLullaby();clearInterval(glintT);cancelAnimationFrame(cardLoop);document.querySelectorAll('.fly,body>.env').forEach(n=>n.remove());$('#mood').style.opacity=0;P=[]}
 
 function tear(d){
- const LL=T[d.l]||T.es;let ready=true,pending=false;
+ const LL=T[d.l]||T.es;let ready=false,pending=false,turning=false;
  const envEl=$('#env'),strip=$('#strip'),piece=$('#piece'),leak=$('#leak'),tip=$('#tip'),glow=$('#glow'),hint=$('#hint'),finger=$('#finger');
  let p=0,tp=0,drag=false,done=false,x0=0,p0=0,lastFeel=0,lastGrain=0,raf=0,fy=0;
  const teeth=Array.from({length:11},()=>Math.random());
@@ -550,14 +556,24 @@ function tear(d){
  }
  const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};
 
- function start(e){if(done)return;if(!ready){envEl.animate([{rotate:'0deg'},{rotate:'-1.2deg'},{rotate:'1deg'},{rotate:'0deg'}],{duration:320});return}drag=true;unlock();tick();feel(6);x0=e.clientX;fy=0;p0=tp;envEl.style.animation='none';finger.style.display='none';strip.classList.remove('pulse');hint.style.opacity=0;try{strip.setPointerCapture(e.pointerId)}catch(_){}kick()}
+ function start(e){if(done||!ready)return;drag=true;unlock();tick();feel(6);x0=e.clientX;fy=0;p0=tp;envEl.style.animation='none';finger.style.display='none';strip.classList.remove('pulse');hint.style.opacity=0;try{strip.setPointerCapture(e.pointerId)}catch(_){}kick()}
  function move(e){if(!drag)return;const W=strip.getBoundingClientRect().width;let want=Math.max(0,Math.min(1,p0+(e.clientX-x0)/(W*.9)));tp=Math.max(tp,Math.min(want,tp+.06));fy=e.movementY||0;kick()}
  function startReveal(){const go=()=>{SFX.reveal();reveal(d)};if(AC&&AC.state!=='running'){Promise.race([AC.resume().catch(()=>{}),new Promise(r=>setTimeout(r,320))]).then(go)}else go()}
  function lift(){unlock();if(pending){pending=false;drag=false;hint.style.opacity=0;startReveal()}}
  function end(){unlock();if(done){lift();return}if(!drag)return;drag=false;tick();if(tp>.5)auto();else{tp=0;lastFeel=0;lastGrain=0;SFX.cancel();kick();setTimeout(()=>{if(!done&&tp===0){hint.style.opacity=1;finger.style.display='';strip.classList.add('pulse')}},500)}}
  function auto(){const s=tp,t0=performance.now();(function f(n){const k=Math.min(1,(n-t0)/380);tp=s+(1-s)*(1-(1-k)**2);kick();if(k<1&&!done)requestAnimationFrame(f)})(t0)}
+ /* primer paso: el sobre aparece del revés; un toque (que siempre activa el sonido en el móvil) le da la vuelta */
+ const eback=$('#eback');
+ function turn(){if(ready||turning)return;turning=true;unlock();feel(10);SFX.flip();
+  const half=RM?1:240,P='perspective(1000px) ';
+  envEl.animate([{transform:P+'rotateY(0)'},{transform:P+'rotateY(90deg)'}],{duration:half,easing:'cubic-bezier(.5,0,.9,.6)'}).finished.then(()=>{
+   eback.remove();envEl.classList.add('ready');
+   return envEl.animate([{transform:P+'rotateY(-90deg)'},{transform:P+'rotateY(0)'}],{duration:RM?1:420,easing:'cubic-bezier(.2,.7,.3,1)'}).finished}).then(()=>{
+   ready=true;turning=false;hint.textContent=LL.hint;hint.style.opacity=1;try{strip.focus({preventScroll:true})}catch(_){}})}
+ eback.addEventListener('click',turn);
+ eback.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();turn()}});
  strip.addEventListener('pointerdown',start);strip.addEventListener('pointermove',move);strip.addEventListener('pointerup',end);strip.addEventListener('pointercancel',end);
- strip.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();ac();hint.style.opacity=0;finger.style.display='none';envEl.style.animation='none';auto()}});
+ strip.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!done&&!ready){e.preventDefault();turn();return}if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();ac();hint.style.opacity=0;finger.style.display='none';envEl.style.animation='none';auto()}});
  function finish(){
   if(done)return;done=true;cancelAnimationFrame(raf);
   feel([18,40,28,40,60]);SFX.pop();
