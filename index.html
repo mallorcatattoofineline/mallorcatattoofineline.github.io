@@ -161,7 +161,7 @@ h1{font:400 clamp(40px,11vw,58px)/1.05 "Herr Von Muellerhoff",cursive;margin:10p
 .result{width:min(92vw,500px);text-align:center;opacity:0;transform:translateY(12px);transition:opacity .8s,transform .8s;display:none}
 .result.show{display:block}
 .result.on{opacity:1;transform:none}
-.tap{font-size:13px;color:var(--soft);margin:0 0 18px}
+.tap{font-size:14.5px;line-height:1.45;color:var(--soft);margin:0 0 18px}
 .msg{font:italic 500 clamp(19px,5vw,22px)/1.45 "Cormorant Garamond",serif;color:#fff;margin:0 0 6px;white-space:pre-line;-webkit-user-select:text;user-select:text}
 .who{font:400 13px/1.4 Jost;color:var(--soft);letter-spacing:.06em;margin:0 0 6px}
 .valid{font-size:13px;color:var(--soft);opacity:.85;margin:0 0 22px}
@@ -261,6 +261,8 @@ button:disabled{opacity:.55;cursor:default}
 .ssheet .ctl{margin-top:8px}.sh-msg{margin:6px 0 0!important;font-size:12.5px}.sh-msg:empty{display:none}.sh-msg.bad{color:#a3242b!important}
 .codebox{display:flex;gap:6px}.codebox input{flex:1}.codebox button{min-height:44px;width:46px;padding:0;border-radius:10px;color:#a3242b;border-color:#e4cfd0;font-size:18px}
 .maker .acts .btn{min-height:46px}
+/* ordenador: todo un poco más grande */
+@media (min-width:900px) and (min-height:720px){.stage{--w:min(44vw,600px,calc((100vh - 250px)/1.05));width:min(92vw,660px)}.result{width:min(92vw,620px)}h1{font-size:74px}.brand{font-size:14px}.tap{font-size:15.5px}.msg{font-size:26px}.foot{font-size:13px}.hint{font-size:15.5px}}
 </style>
 
 <script>
@@ -344,7 +346,7 @@ try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 /* la música empieza con el primer toque del cliente (los navegadores no dejan sonar nada antes) */
 let firstDone=false;
 function firstSound(){if(firstDone||!AC||AC.state!=='running')return;firstDone=true;if(tickOn||!document.getElementById('strip')||app.classList.contains('opened')||app.classList.contains('opening'))return;
- tickOn=true;const go=()=>{if(!tickOn||TEN||REV)return;const n=cue('tension',{vol:.3,fade:.9});TEN=n;if(n)n.s.onended=()=>{if(TEN===n){TEN=null;tickOn=false}}};go();if(!TEN)whenCue('tension',4000).then(go)}
+ tickOn=true;const go=()=>{if(!tickOn||TEN||REV)return;const n=cue('tension',{vol:.3,fade:.9});TEN=n;if(n){n.s.onended=()=>{if(TEN===n)TEN=null};startWait(4.2)}};go();if(!TEN)whenCue('tension',4000).then(go)}
 function unlock(){ac();if(!AC)return;try{const q=AC.resume();if(q&&q.then)q.then(firstSound,()=>{})}catch(e){}firstSound();try{const b=AC.createBuffer(1,1,22050),s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);s.start(0)}catch(e){}
  if(AC.state==='running')UNLOCK.forEach(ev=>document.removeEventListener(ev,unlock,true))}
 UNLOCK.forEach(ev=>document.addEventListener(ev,unlock,{capture:true,passive:true}));
@@ -384,13 +386,19 @@ function warm(freqs,t,{att=.4,hold=.6,rel=2.6,vol=.03,from=500,to=2200}={}){cons
 const CUE={},LULL_T=[0,.62,1.2,1.8,2.95,3.55,5.6,6.2,6.75,7.4,8.25,8.95,9.6,10.4];
 let TEN=null,REV=null,LUL=[],lulTimers=[],bedTimer=0,tickOn=false,revT0=0;const LO=7.6;
 /* fondo continuo: dos capas que se repiten con longitudes distintas (24 s y 38 s) y nunca coinciden; cada copia entra sobre la cola de la anterior */
+/* espera antes de rasgar: cuerdas suaves en bucle de 12 s, cada copia sobre la cola de la anterior */
+const WAIT={n:[],tm:0,nx:0};
+function startWait(at){if(WAIT.tm||REV)return;const a=ac();if(!a)return;WAIT.nx=a.currentTime+at;let first=true;
+ const step=()=>{if(!AC||REV){stopWait(1.2);return}const t=AC.currentTime;if(CUE.wait&&WAIT.nx-t<2){const n=cue('wait',{vol:.27,at:Math.max(0,WAIT.nx-t),fade:first?2.5:0});first=false;if(n)WAIT.n.push(n);if(WAIT.n.length>3)WAIT.n.shift();WAIT.nx=Math.max(WAIT.nx,t)+12}};
+ WAIT.tm=setInterval(step,500);step()}
+function stopWait(d=1){clearInterval(WAIT.tm);WAIT.tm=0;WAIT.n.forEach(n=>fadeOut(n,d));WAIT.n=[]}
 const BED_P=24,NOTES_P=38,NOTES_T=[1.5,5.4,10.8,15.5,21.5,27.5,29.6,34];
 /* las cuatro pistas se cargan a la vez nada más abrir (antes una detrás de otra) */
 const CUEP={};
 try{const OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;const oc=new OC(2,44100,44100);
  const dec=b=>new Promise((res,rej)=>{const p=oc.decodeAudioData(b,res,rej);if(p&&p.then)p.then(res,rej)});
  const ld=n=>CUEP[n]=fetch('snd/'+n+'.mp3').then(r=>r.arrayBuffer()).then(dec).then(b=>CUE[n]=b).catch(()=>null);
- Promise.all(['tension','reveal','flip','seal','amount','secret'].map(ld)).then(()=>['bed','notes'].forEach(ld))}catch(e){}
+ Promise.all(['tension','wait','reveal','flip','seal','amount','secret'].map(ld)).then(()=>['bed','notes'].forEach(ld))}catch(e){}
 /* si una pista aún no está lista cuando hace falta, se espera un poco en vez de quedarse en silencio */
 const whenCue=(n,ms)=>CUE[n]?Promise.resolve(CUE[n]):Promise.race([CUEP[n]||Promise.resolve(null),new Promise(r=>setTimeout(()=>r(null),ms))]);
 function cue(n,{vol=1,at=0,fade=0}={}){const a=ac();if(!a||!CUE[n])return null;const t=a.currentTime+at,s=a.createBufferSource(),g=a.createGain();s.buffer=CUE[n];
@@ -401,12 +409,12 @@ const SFX={
  /* papel, discreto */
  grain(k){if(!AC||AC.state!=='running')return;const a=AC;const t=a.currentTime;noiseBurst(t,{f:1500+Math.random()*3000,q:.9,vol:.03+.12*k,dur:.02+Math.random()*.035,pan:rp()*.3,wet:.06});if(Math.random()<.35)noiseBurst(t+.004,{f:320+Math.random()*300,q:1.4,vol:.035+.06*k,dur:.03,wet:0})},
  /* al empezar a rasgar, las cuerdas aparecen muy despacio */
- tearTick(i){if(tickOn||!AC||AC.state!=='running')return;tickOn=true;TEN=cue('tension',{vol:.32,fade:.4});if(!TEN)whenCue('tension',4000).then(()=>{if(tickOn&&!TEN&&!REV)TEN=cue('tension',{vol:.32,fade:.6})})},
- cancel(){tickOn=false;fadeOut(TEN,.8);TEN=null},
+ tearTick(i){if(tickOn||WAIT.tm||!AC||AC.state!=='running')return;tickOn=true;TEN=cue('tension',{vol:.32,fade:.4});if(TEN)startWait(4.2);if(!TEN)whenCue('tension',4000).then(()=>{if(tickOn&&!TEN&&!REV)TEN=cue('tension',{vol:.32,fade:.6})})},
+ cancel(){if(WAIT.tm)return;tickOn=false;fadeOut(TEN,.8);TEN=null},
  /* fin del rasgado: solo el chasquido del papel */
  pop(){if(!AC||AC.state!=='running')return;const a=AC;noiseBurst(a.currentTime,{type:'highpass',f:2400,vol:.06,dur:.05,wet:.3})},
  /* la apertura completa (piano y cuerdas), sincronizada con la animación */
- reveal(){tickOn=false;fadeOut(TEN,1.6);TEN=null;fadeOut(REV,.3);REV=cue('reveal',{vol:.95});revT0=performance.now();if(!REV){const t0=revT0;whenCue('reveal',4000).then(()=>{if(!REV&&revT0===t0&&document.getElementById('card')){REV=cue('reveal',{vol:.95});revT0=performance.now()}})}},
+ reveal(){tickOn=false;fadeOut(TEN,1.6);TEN=null;stopWait(1.6);fadeOut(REV,.3);REV=cue('reveal',{vol:.95});revT0=performance.now();if(!REV){const t0=revT0;whenCue('reveal',4000).then(()=>{if(!REV&&revT0===t0&&document.getElementById('card')){REV=cue('reveal',{vol:.95});revT0=performance.now()}})}},
  riser(){},bloom(){},flourish(){},settle(){},
  seal(){if(!cue('seal',{vol:.5}))SFX.flip()},
  /* crujido de cera blandita: muchos clics diminutos + un aplastado sordo + una nota de arpa que sube */
@@ -427,7 +435,7 @@ const SFX={
    if(CUE.notes&&nn-t<2.5){const at=Math.max(0,nn-t),n=cue('notes',{vol:fn?.2:.26,at});fn=false;if(n)LUL.push(n);NOTES_T.forEach(x=>lulTimers.push(setTimeout(onNote,(at+x)*1000)));nn=Math.max(nn,t)+NOTES_P;lulTimers=lulTimers.slice(-24)}
    if(LUL.length>6)LUL=LUL.slice(-6)};
   bedTimer=setInterval(step,1000);step()},
- stopLullaby(){clearInterval(bedTimer);lulTimers.forEach(clearTimeout);lulTimers=[];LUL.forEach(n=>fadeOut(n,.4));LUL=[];fadeOut(REV,.5);REV=null;fadeOut(TEN,.3);TEN=null;tickOn=false},
+ stopLullaby(){stopWait(.3);clearInterval(bedTimer);lulTimers.forEach(clearTimeout);lulTimers=[];LUL.forEach(n=>fadeOut(n,.4));LUL=[];fadeOut(REV,.5);REV=null;fadeOut(TEN,.3);TEN=null;tickOn=false},
  glint(){}
 };
 const grain=k=>SFX.grain(k);
@@ -708,7 +716,7 @@ async function reveal(d){
  const er=envEl.getBoundingClientRect();
  Object.assign(envEl.style,{position:'fixed',left:er.left+'px',top:er.top+'px',width:er.width+'px',bottom:'auto',translate:'none',animation:'none',transition:'none',scale:'1',zIndex:19});
  document.body.appendChild(envEl);
- const Wf=Math.min(stage.clientWidth,500);
+ const Wf=Math.min(stage.clientWidth,matchMedia('(min-width:900px) and (min-height:720px)').matches?620:500);
  stage.style.height=(Wf*51/89+56)+'px';$('#hint').style.display='none';
  app.classList.add('opened');$('#res').classList.add('show');
  requestAnimationFrame(()=>app.classList.remove('opening'));
