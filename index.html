@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#2e0c15">
 <meta name="description" content="Una tarjeta regalo de Mallorca Tattoo Fineline te espera.">
 <meta name="robots" content="noindex,nofollow,noarchive">
@@ -29,8 +29,7 @@
 :root{color-scheme:dark;--bg:#2e0c15;--bg2:#5a1826;--ink:#fbeff0;--soft:#ecc2c4;--red:#9d0000}
 *{box-sizing:border-box;min-width:0}
 html,body{min-height:100%;overscroll-behavior:none}
-html{overflow-x:hidden}
-body{margin:0;background:radial-gradient(130% 80% at 50% 42%,var(--bg2),var(--bg) 72%) fixed;background-color:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:pan-y}
+body{margin:0;background:radial-gradient(130% 80% at 50% 42%,var(--bg2),var(--bg) 72%) fixed;background-color:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 img{-webkit-touch-callout:none;-webkit-user-drag:none}
 button,a.btn{font:500 15px/1 Jost,sans-serif;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 :focus-visible{outline:2px solid #ffb3b3;outline-offset:3px}
@@ -44,7 +43,7 @@ button,a.btn{font:500 15px/1 Jost,sans-serif;min-height:46px;padding:0 22px;bord
 #bg{z-index:0}#fx{z-index:25}
 .vig{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(10,0,4,.55))}
 #mood{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;background:radial-gradient(70% 55% at 50% 55%,rgba(255,150,165,.38),rgba(160,40,70,.18) 50%,transparent 80%);transition:opacity 1.2s}
-main{position:relative;z-index:1;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top)) 16px max(22px,env(safe-area-inset-bottom))}
+main{position:relative;z-index:1;overflow-x:hidden;overflow-x:clip;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top)) 16px max(22px,env(safe-area-inset-bottom))}
 .top{width:min(92vw,520px);display:flex;align-items:center;justify-content:space-between;min-height:44px;margin-bottom:2px}
 .head{display:flex;flex-direction:column;align-items:center;transition:opacity .45s}
 main.opening .head,main.opening .top .langs{opacity:0}
@@ -344,8 +343,6 @@ function unlock(){ac();if(!AC)return;try{const q=AC.resume();if(q&&q.then)q.then
  if(AC.state==='running')UNLOCK.forEach(ev=>document.removeEventListener(ev,unlock,true))}
 UNLOCK.forEach(ev=>document.addEventListener(ev,unlock,{capture:true,passive:true}));
 setTimeout(()=>{try{ac()}catch(e){}},0);
-/* la página no se amplía ni se desplaza de lado con dos dedos (iPhone) */
-['gesturestart','gesturechange'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
 document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden){try{const q=AC.suspend();if(q&&q.catch)q.catch(()=>{})}catch(e){}}else{try{const q=AC.resume();if(q&&q.catch)q.catch(()=>{})}catch(e){}UNLOCK.forEach(ev=>document.addEventListener(ev,unlock,{capture:true,passive:true}))}});
 const NOTE=n=>440*Math.pow(2,n/12);           /* n = semitonos desde La4 */
 const PENTA=[0,2,4,7,9];                       /* Re Mi Fa# La Si */
