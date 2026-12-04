@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="theme-color" content="#2e0c15">
 <meta name="description" content="Una tarjeta regalo de Mallorca Tattoo Fineline te espera.">
 <meta name="robots" content="noindex,nofollow,noarchive">
@@ -29,7 +29,8 @@
 :root{color-scheme:dark;--bg:#2e0c15;--bg2:#5a1826;--ink:#fbeff0;--soft:#ecc2c4;--red:#9d0000}
 *{box-sizing:border-box;min-width:0}
 html,body{min-height:100%;overscroll-behavior:none}
-body{margin:0;background:radial-gradient(130% 80% at 50% 42%,var(--bg2),var(--bg) 72%) fixed;background-color:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+html{overflow-x:hidden}
+body{margin:0;background:radial-gradient(130% 80% at 50% 42%,var(--bg2),var(--bg) 72%) fixed;background-color:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:pan-y}
 img{-webkit-touch-callout:none;-webkit-user-drag:none}
 button,a.btn{font:500 15px/1 Jost,sans-serif;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 :focus-visible{outline:2px solid #ffb3b3;outline-offset:3px}
@@ -343,6 +344,8 @@ function unlock(){ac();if(!AC)return;try{const q=AC.resume();if(q&&q.then)q.then
  if(AC.state==='running')UNLOCK.forEach(ev=>document.removeEventListener(ev,unlock,true))}
 UNLOCK.forEach(ev=>document.addEventListener(ev,unlock,{capture:true,passive:true}));
 setTimeout(()=>{try{ac()}catch(e){}},0);
+/* la página no se amplía ni se desplaza de lado con dos dedos (iPhone) */
+['gesturestart','gesturechange'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
 document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden){try{const q=AC.suspend();if(q&&q.catch)q.catch(()=>{})}catch(e){}}else{try{const q=AC.resume();if(q&&q.catch)q.catch(()=>{})}catch(e){}UNLOCK.forEach(ev=>document.addEventListener(ev,unlock,{capture:true,passive:true}))}});
 const NOTE=n=>440*Math.pow(2,n/12);           /* n = semitonos desde La4 */
 const PENTA=[0,2,4,7,9];                       /* Re Mi Fa# La Si */
@@ -376,12 +379,14 @@ function warm(freqs,t,{att=.4,hold=.6,rel=2.6,vol=.03,from=500,to=2200}={}){cons
  freqs.forEach(f=>[-5,5].forEach(c=>{const o=a.createOscillator();o.type='triangle';o.frequency.value=f;o.detune.value=c;o.connect(lp);o.start(t);o.stop(t+att+hold+rel+.1)}))}
 /* ---------- banda sonora original MTF: piezas renderizadas con piano y cuerdas reales (VSCO 2, dominio público) ---------- */
 const CUE={},LULL_T=[0,.62,1.2,1.8,2.95,3.55,5.6,6.2,6.75,7.4,8.25,8.95,9.6,10.4];
-let TEN=null,REV=null,LUL=[],lulTimers=[],tickOn=false,revT0=0;const LO=7.6;
+let TEN=null,REV=null,LUL=[],lulTimers=[],bedTimer=0,tickOn=false,revT0=0;const LO=7.6;
+/* fondo continuo: dos capas que se repiten con longitudes distintas (24 s y 38 s) y nunca coinciden; cada copia entra sobre la cola de la anterior */
+const BED_P=24,NOTES_P=38,NOTES_T=[1.5,5.4,10.8,15.5,21.5,27.5,29.6,34];
 /* las cuatro pistas se cargan a la vez nada más abrir (antes una detrás de otra) */
 const CUEP={};
 try{const OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;const oc=new OC(2,44100,44100);
  const dec=b=>new Promise((res,rej)=>{const p=oc.decodeAudioData(b,res,rej);if(p&&p.then)p.then(res,rej)});
- for(const n of ['tension','reveal','flip','lull','seal','amount','secret'])CUEP[n]=fetch('snd/'+n+'.mp3').then(r=>r.arrayBuffer()).then(dec).then(b=>CUE[n]=b).catch(()=>null)}catch(e){}
+ for(const n of ['tension','reveal','flip','seal','amount','secret','bed','notes'])CUEP[n]=fetch('snd/'+n+'.mp3').then(r=>r.arrayBuffer()).then(dec).then(b=>CUE[n]=b).catch(()=>null)}catch(e){}
 /* si una pista aún no está lista cuando hace falta, se espera un poco en vez de quedarse en silencio */
 const whenCue=(n,ms)=>CUE[n]?Promise.resolve(CUE[n]):Promise.race([CUEP[n]||Promise.resolve(null),new Promise(r=>setTimeout(()=>r(null),ms))]);
 function cue(n,{vol=1,at=0,fade=0}={}){const a=ac();if(!a||!CUE[n])return null;const t=a.currentTime+at,s=a.createBufferSource(),g=a.createGain();s.buffer=CUE[n];
@@ -410,10 +415,15 @@ const SFX={
  flip(){const a=ac();if(!a)return;noiseBurst(a.currentTime,{f:350,f2:1800,q:.9,vol:.04,dur:.36,wet:.4,pan:rp()*.5});cue('flip',{vol:.42})},
  /* nana: el tema en piano solo; cada nota enciende un destello */
  /* nana: ya forma parte de la pieza de apertura (sin empalmes); luego se repite sola una vez. Cada nota enciende un destello */
- lullaby(onNote){lulTimers.forEach(clearTimeout);lulTimers=[];const now=performance.now(),base=revT0||now;
+ lullaby(onNote){lulTimers.forEach(clearTimeout);lulTimers=[];clearInterval(bedTimer);const now=performance.now(),base=revT0||now;
   LULL_T.forEach(x=>{const d=base+(LO+x)*1000-now;if(d>0)lulTimers.push(setTimeout(onNote,d))});
-  const again=base+30000-now;lulTimers.push(setTimeout(()=>{const n=cue('lull',{vol:.23,fade:1.2});if(n)LUL.push(n);LULL_T.forEach(x=>lulTimers.push(setTimeout(onNote,x*1000)))},again))},
- stopLullaby(){lulTimers.forEach(clearTimeout);lulTimers=[];LUL.forEach(n=>fadeOut(n,.4));LUL=[];fadeOut(REV,.5);REV=null;fadeOut(TEN,.3);TEN=null;tickOn=false},
+  const a=ac();if(!a)return;const t0=a.currentTime+Math.max(0,(base+16000-now)/1000);let nb=t0,nn=t0+4,fb=true,fn=true;
+  const step=()=>{if(!AC)return;const t=AC.currentTime;
+   if(CUE.bed&&nb-t<2.5){const n=cue('bed',{vol:.2,at:Math.max(0,nb-t),fade:fb?3:0});fb=false;if(n)LUL.push(n);nb=Math.max(nb,t)+BED_P}
+   if(CUE.notes&&nn-t<2.5){const at=Math.max(0,nn-t),n=cue('notes',{vol:fn?.2:.26,at});fn=false;if(n)LUL.push(n);NOTES_T.forEach(x=>lulTimers.push(setTimeout(onNote,(at+x)*1000)));nn=Math.max(nn,t)+NOTES_P;lulTimers=lulTimers.slice(-24)}
+   if(LUL.length>6)LUL=LUL.slice(-6)};
+  bedTimer=setInterval(step,1000);step()},
+ stopLullaby(){clearInterval(bedTimer);lulTimers.forEach(clearTimeout);lulTimers=[];LUL.forEach(n=>fadeOut(n,.4));LUL=[];fadeOut(REV,.5);REV=null;fadeOut(TEN,.3);TEN=null;tickOn=false},
  glint(){}
 };
 const grain=k=>SFX.grain(k);
