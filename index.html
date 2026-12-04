@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2e0c15">
+<meta name="description" content="Una tarjeta regalo de Mallorca Tattoo Fineline te espera.">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta property="og:title" content="Tarjeta regalo · Mallorca Tattoo Fineline">
+<meta property="og:description" content="Un pequeño regalo te espera · A little gift awaits you · Ein kleines Geschenk wartet auf dich">
+<meta property="og:image" content="https://mallorcatattoofineline.github.io/thumb.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<title>Tarjeta regalo MTF</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Herr+Von+Muellerhoff&family=Italiana&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/front.webp">
+<script>/* guarda el enlace de la tarjeta por si claude.ai recarga la página y pierde lo que va detrás de # */try{if(/^#(s|k|g)-/.test(location.hash))sessionStorage.setItem('mtfLastCard',JSON.stringify({h:location.hash,t:Date.now()}))}catch(e){}</script>
+<style>
+/* VOICE: tender, quiet luxury, a gift handed over in person
+   IDEA: the real MTF tear-strip envelope, opened like a card pack in a mobile card game
+   PICTURE: the printed envelope and gift card from the originals, light pouring out, the card spinning free
+   COLOUR and TYPE: wine night with rose bokeh and a fine-line heart drawn in light; Italiana caps, Herr Von Muellerhoff script, Cormorant + Jost
+   LAYOUT: one centred stage; message and actions appear below once opened */
+:root{color-scheme:dark;--bg:#2e0c15;--bg2:#5a1826;--ink:#fbeff0;--soft:#ecc2c4;--red:#9d0000}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:radial-gradient(130% 80% at 50% 42%,var(--bg2),var(--bg) 72%) fixed;background-color:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+img{-webkit-touch-callout:none;-webkit-user-drag:none}
+button,a.btn{font:500 15px/1 Jost,sans-serif;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+:focus-visible{outline:2px solid #ffb3b3;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#bg,#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#bg{z-index:0}#fx{z-index:25}
+.vig{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(10,0,4,.55))}
+#mood{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;background:radial-gradient(70% 55% at 50% 55%,rgba(255,150,165,.38),rgba(160,40,70,.18) 50%,transparent 80%);transition:opacity 1.2s}
+main{position:relative;z-index:1;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top)) 16px max(22px,env(safe-area-inset-bottom))}
+.top{width:min(92vw,520px);display:flex;align-items:center;justify-content:space-between;min-height:44px;margin-bottom:2px}
+.head{display:flex;flex-direction:column;align-items:center;transition:opacity .45s}
+main.opening .head,main.opening .top .langs{opacity:0}
+main.opened h1,main.opened .sub{display:none}
+.brand{font:400 12px/1 Italiana,serif;letter-spacing:.42em;padding-left:.42em;color:var(--soft);text-align:center;margin:6px 0 0}
+h1{font:400 clamp(40px,11vw,58px)/1.05 "Herr Von Muellerhoff",cursive;margin:10px 0 0;text-align:center;color:#fff;text-wrap:balance;text-shadow:0 0 24px rgba(255,180,190,.35)}
+.sub{font:500 11px/1 Jost;letter-spacing:.24em;text-transform:uppercase;color:var(--soft);opacity:.8;margin-top:6px}
+.mute{width:40px;height:40px;min-height:0;padding:0;border-radius:50%;background:rgba(0,0,0,.18);border-color:rgba(255,255,255,.22);font-size:16px;margin-left:auto}
+.langs{display:flex;gap:4px;padding:3px;border-radius:999px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.14);transition:opacity .45s}
+.langs button{min-height:32px;padding:0 13px;font-size:12px;letter-spacing:.06em;border:0}
+.langs button[aria-pressed=true]{background:#fff;color:var(--red);border-color:#fff}
+</style>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<div class="vig" aria-hidden="true"></div><div id="mood" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main id="app"></main>
+
+<style>
+.stage{--w:min(80vw,480px,calc((100vh - 250px)/1.05));position:relative;width:min(92vw,520px);height:calc(var(--w)*.62*1.42 + 46px);margin-top:6px}
+.rays{position:absolute;left:50%;top:60%;width:780px;height:780px;translate:-50% -50%;background:repeating-conic-gradient(rgba(255,214,214,0) 0 6deg,rgba(255,226,226,.32) 8.5deg 10deg,rgba(255,214,214,0) 12.5deg 19deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 60%);mask:radial-gradient(circle,#000 0,transparent 60%);opacity:0;pointer-events:none;transition:opacity .9s;animation:spinr 14s linear infinite}
+.rays.on{opacity:1}
+.rays::after{content:"";position:absolute;inset:0;background:inherit;rotate:7deg;opacity:.5;animation:spinr 22s linear infinite reverse}
+@keyframes spinr{to{rotate:360deg}}
+.env{position:absolute;left:50%;bottom:46px;width:var(--w);aspect-ratio:100/62;translate:-50% 0;filter:drop-shadow(0 18px 22px rgba(0,0,0,.45));animation:float 5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-.5deg)}50%{transform:translateY(-5px) rotate(.5deg)}}
+.env>*{position:absolute;left:0;width:100%}
+.env{cursor:pointer;transition:scale .55s cubic-bezier(.3,1.6,.5,1)}
+.env.ready{cursor:default}
+
+.env::after{content:"";position:absolute;inset:0;border-radius:2px;box-shadow:0 0 26px 6px rgba(255,205,212,.55);animation:pls 2.4s ease-in-out infinite;pointer-events:none}
+.env.ready::after{display:none}
+.env:not(.ready) .finger{display:none}
+.back{top:0;height:100%;background:linear-gradient(#e6dcda,#fffdfb 40%);border-radius:2px}
+.stub{top:0;height:6.613%;display:block}
+.glow{top:-40%;height:70%;z-index:2;pointer-events:none;background:radial-gradient(46% 52% at 50% 64%,#fff,rgba(255,205,205,.7) 38%,transparent 72%);opacity:0;filter:blur(2px)}
+.front{top:0;height:100%;z-index:4;display:block;pointer-events:none}
+.edge{top:0;height:100%;z-index:4;pointer-events:none}
+.sheen{inset:0;height:100%;z-index:8;pointer-events:none;-webkit-mask:url(img/front.webp) center/100% 100%;mask:url(img/front.webp) center/100% 100%}
+.sheen::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.75) 50%,transparent 60%);transform:translateX(-120%);animation:sweep 4.5s ease-in-out infinite 1.2s;mix-blend-mode:overlay}
+@keyframes sweep{0%,62%{transform:translateX(-120%)}92%,100%{transform:translateX(120%)}}
+.strip,.piece{top:6.613%;height:14.516%;left:-9%!important;width:109%!important}
+.strip{z-index:6;touch-action:none;cursor:grab}
+.piece{z-index:7;pointer-events:none;display:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
+.strip img,.piece img{position:absolute;left:8.257%;top:0;width:91.743%;height:100%;display:block}
+.tabk{position:absolute;left:0;top:0;width:9.2%;height:100%;background:#fffdfb;border-radius:50% 0 0 50%/50% 0 0 50%;display:flex;align-items:center;justify-content:center;color:#cf6060;font:500 16px/1 Jost}
+.strip .perf{position:absolute;left:8.257%;right:0;height:0;border-top:1px dashed rgba(157,0,0,.22)}
+.perf.t{top:0}.perf.b{bottom:0}
+.strip::after{content:"";position:absolute;inset:-16px 0}
+.strip.pulse::before{content:"";position:absolute;inset:-3px 0 -3px 8%;border-radius:3px;box-shadow:0 0 14px 3px rgba(255,210,210,.55);animation:pls 2.4s ease-in-out infinite;pointer-events:none}
+@keyframes pls{0%,100%{opacity:.15}50%{opacity:.9}}
+.leak{top:6.613%;height:14.516%;z-index:5;pointer-events:none;background:linear-gradient(#fff,#ffe1e1 50%,#fff);box-shadow:0 0 26px 10px rgba(255,214,214,.75),0 -10px 40px 6px rgba(255,190,200,.5);opacity:0}
+.tip{position:absolute;z-index:9;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:radial-gradient(#fff,rgba(255,225,225,.85) 30%,transparent 70%);pointer-events:none;opacity:0;mix-blend-mode:screen}
+.finger{position:absolute;z-index:9;top:13.9%;left:-4%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:rgba(255,255,255,.88);box-shadow:0 0 0 6px rgba(255,255,255,.18),0 0 18px rgba(255,200,200,.8);pointer-events:none;animation:swipe 2.4s cubic-bezier(.5,0,.3,1) infinite}
+@keyframes swipe{0%{left:-4%;opacity:0;transform:scale(.7)}12%{opacity:1;transform:scale(1)}70%{left:92%;opacity:1}85%,100%{left:96%;opacity:0}}
+.hint{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:400 14px/1.4 Jost;color:var(--soft);transition:opacity .4s}
+.halo{position:absolute;left:50%;top:50%;width:130%;aspect-ratio:1.4;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,200,205,.45),rgba(255,160,175,.12) 60%,transparent);pointer-events:none;animation:halo 4s ease-in-out infinite;opacity:0;transition:opacity 1s}
+.halo.on{opacity:1}
+@keyframes halo{0%,100%{transform:scale(.94)}50%{transform:scale(1.04)}}
+.card{position:absolute;left:5.5%;top:12.9%;width:89%;aspect-ratio:89/51;z-index:3;container-type:inline-size}
+.inner{position:absolute;inset:0;transform-style:preserve-3d}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:3.4%/5.9%;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.32);transition:box-shadow .6s}
+.face>img{display:block;width:100%;height:100%}
+.face>svg{position:absolute;inset:0;width:100%;height:100%}
+.face.b{transform:rotateY(180deg)}
+.glowing .face{box-shadow:0 0 24px 7px rgba(255,228,228,.9),0 12px 30px rgba(0,0,0,.3)}
+.foil,.glare{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1s}
+.foil{mix-blend-mode:color-dodge;background-image:var(--glit),linear-gradient(var(--ang,115deg),transparent 20%,rgba(255,190,170,.35) 38%,rgba(255,240,215,.5) 46%,rgba(235,180,220,.35) 54%,transparent 72%);background-size:180px 180px,250% 250%;background-position:var(--gx,0) var(--gy,0),var(--sx,50%) var(--sy,50%);filter:brightness(.75) contrast(1.4);-webkit-mask:radial-gradient(farthest-corner circle at var(--mx,50%) var(--my,50%),#000 10%,rgba(0,0,0,.25) 60%);mask:radial-gradient(farthest-corner circle at var(--mx,50%) var(--my,50%),#000 10%,rgba(0,0,0,.25) 60%)}
+.glare{mix-blend-mode:overlay;background:radial-gradient(farthest-corner circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.55) 0,rgba(255,255,255,.12) 28%,rgba(0,0,0,.18) 90%)}
+.live .foil{opacity:.32}.live .glare{opacity:.45}
+.holo .hlat{opacity:calc(.13*(1 - var(--tv,0)))}.holo .hemb{opacity:calc(.32*(1 - var(--tv,0)))}
+.holo .hcol{opacity:var(--tv,0)}
+.holo .hsw{transform:translateX(calc(var(--hx,0)*-1.4px))}
+.holo .hdf{opacity:.35;transform:translateX(calc(var(--hx,0)*.6px))}
+.holo .hgl{opacity:.9;transform:translateX(calc((var(--hx,0)*2.2 + 60)*1px))}
+.card.live{perspective:900px}
+.live .face{transition:none;box-shadow:calc(var(--shx,0)*1px) calc(14px + var(--shy,0)*1px) 34px rgba(0,0,0,.36)}
+.fly{position:fixed;z-index:20;pointer-events:none;perspective:1200px}
+</style>
+
+<style>
+.result{width:min(92vw,500px);text-align:center;opacity:0;transform:translateY(12px);transition:opacity .8s,transform .8s;display:none}
+.result.show{display:block}
+.result.on{opacity:1;transform:none}
+.tap{font-size:13px;color:var(--soft);margin:0 0 18px}
+.msg{font:italic 500 clamp(19px,5vw,22px)/1.45 "Cormorant Garamond",serif;color:#fff;margin:0 0 6px;white-space:pre-line;-webkit-user-select:text;user-select:text}
+.who{font:400 13px/1.4 Jost;color:var(--soft);letter-spacing:.06em;margin:0 0 6px}
+.valid{font-size:13px;color:var(--soft);opacity:.85;margin:0 0 22px}
+.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+a.btn.solid,button.solid{background:#fff;color:var(--red);border-color:#fff}
+.book{margin-top:16px;padding:14px 12px 10px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);animation:bk .35s ease-out}
+@keyframes bk{from{opacity:0;transform:translateY(-6px)}}
+.book p{margin:0 0 10px;font-size:14px;color:var(--soft)}
+.book .ch{gap:8px;background:rgba(255,255,255,.1);min-width:150px}
+.book .ch svg{width:20px;height:20px}
+.book .handle{margin:10px 0 0;font-size:12px;opacity:.75;-webkit-user-select:text;user-select:text}
+.credit{font-size:10px;color:var(--soft);opacity:.4;margin-top:8px}
+.addr{font-size:12px;color:var(--soft);opacity:.6;margin-top:4px;-webkit-user-select:text;user-select:text}
+.result>*{opacity:0;transform:translateY(8px);transition:opacity .7s,transform .7s}.result.on>*{opacity:1;transform:none}
+.result.on>:nth-child(2){transition-delay:.15s}.result.on>:nth-child(3){transition-delay:.3s}.result.on>:nth-child(4){transition-delay:.4s}.result.on>:nth-child(5){transition-delay:.55s}.result.on>:nth-child(n+6){transition-delay:.7s}
+.foot{margin-top:26px;font:400 11px/1.5 Italiana,serif;letter-spacing:.3em;color:var(--soft);opacity:.7}
+.bad-link{display:block;opacity:1;max-width:420px;text-align:center}.bad-link .msg{margin-bottom:22px}
+.demo{font-size:12px;color:var(--soft);opacity:.7;margin-top:10px}
+.hap{position:fixed;left:-99px;top:0;width:1px;height:1px;opacity:0;overflow:hidden}
+.maker{width:min(94vw,520px);margin-top:22px;background:#fffaf8;color:#3b1a1f;border-radius:18px;padding:22px 20px 24px;box-shadow:0 20px 50px rgba(0,0,0,.35);-webkit-user-select:text;user-select:text}
+.maker h2{font:400 30px/1.1 "Cormorant Garamond",serif;margin:0 0 4px}
+.maker p{margin:0 0 16px;font-size:14px;color:#7a5a5e}
+.maker label{display:block;font-size:13px;font-weight:500;margin:12px 0 5px;color:#5e2a31}
+.maker input,.maker textarea,.maker select{width:100%;font:16px/1.4 Jost,sans-serif;padding:11px 12px;border:1px solid #e4cfd0;border-radius:10px;background:#fff;color:#3b1a1f}
+.maker textarea{min-height:88px;resize:vertical}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
+.out{margin-top:18px;padding:12px;border-radius:10px;background:#f6e9ea;font-size:13px;word-break:break-all;color:#5e2a31;max-height:96px;overflow:auto}
+.maker .acts{justify-content:flex-start;margin-top:12px}
+.maker button,.maker a.btn{color:#a3242b;border-color:#e0b9bc}
+.maker button.solid{background:#a3242b;color:#fff;border-color:#a3242b}
+.note{font-size:12px;color:#8d6d71;margin-top:10px}
+/* ---------- registro y barra del estudio ---------- */
+.top{position:relative}
+.staff{min-height:32px;padding:0 12px;font-size:12px;letter-spacing:.02em;background:rgba(0,0,0,.25);border-color:rgba(255,255,255,.25);transition:opacity .45s;max-width:62vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.staff.ok{color:#a8ecbc;border-color:rgba(168,236,188,.5)}.staff.warn{color:#ffd28a;border-color:rgba(255,210,138,.5)}.staff.bad{color:#ffaaa6;border-color:rgba(255,170,166,.6)}.staff.done{color:var(--soft)}
+main.opening .top .staff{opacity:0}
+.ssheet{position:absolute;top:calc(100% + 6px);left:0;z-index:30;width:min(92vw,360px);background:#fffaf8;color:#3b1a1f;border-radius:14px;padding:14px 16px 12px;box-shadow:0 18px 40px rgba(0,0,0,.45);font-size:13px;line-height:1.45;text-align:left;-webkit-user-select:text;user-select:text}
+.ssheet b{font-weight:500;font-size:14px}.ssheet p{margin:4px 0 8px;color:#6b5357}.ssheet p.bad{color:#a3242b}
+.ssheet .sh-k{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#a08488;margin:0 0 6px}
+.ssheet button{color:#a3242b;border-color:#e0b9bc}.ssheet button.solid{background:#a3242b;color:#fff;border-color:#a3242b;width:100%}
+.ssheet .acts{justify-content:flex-start;margin:8px 0}.sh-lk{display:inline-block;margin-top:4px;color:#a3242b;font-size:13px;text-underline-offset:3px}
+.sh-pd,.maker .sh-pd{display:flex;align-items:center;gap:9px;font-size:14px;margin:12px 0;color:#5e2a31;font-weight:400}
+.sh-pd input,.maker .sh-pd input{width:20px;height:20px;padding:0;margin:0;accent-color:#a3242b}
+.maker.reg{width:min(94vw,640px)}
+.rhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}.rhead h2{margin:0}
+.maker .rhead .btn{min-height:38px;padding:0 16px;font-size:14px}
+.rstate{font-size:14px;color:#7a5a5e;margin:10px 0}.rstate:empty{display:none}.maker .rstate.bad{color:#a3242b}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px;margin:14px 0 8px}
+.tile{background:#f6e9ea;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:1px}
+.tl{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#8d6d71}.tv{font:500 23px/1.15 "Cormorant Garamond",serif;color:#3b1a1f;font-variant-numeric:tabular-nums}.ts{font-size:12px;color:#8d6d71}
+.vres{margin-top:8px;font-size:13px;display:flex;flex-direction:column;gap:2px}.vres:not(:empty){padding:10px 12px;border-radius:10px;background:#f6e9ea}
+.vres b{font-weight:500;font-size:14px}.vres.good,.vres.ok{background:#e6f4ea;color:#1f5130}.vres.bad{background:#fbe4e4;color:#8a1f24}.vres.warn{background:#fdf1dc;color:#7a4b0b}.vres.done{background:#eee6e7;color:#4f3a3e}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:20px 0 10px}.maker .chips button{min-height:34px;padding:0 14px;font-size:13px}
+.maker .chips button[aria-pressed=true]{background:#a3242b;color:#fff;border-color:#a3242b}
+.maker #q{margin-bottom:10px}
+.rows{display:flex;flex-direction:column;gap:10px}
+.rc{border:1px solid #ecdcdd;border-radius:14px;padding:12px 14px;background:#fff}
+.rc-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.rc-who{min-width:0;overflow-wrap:anywhere}.rc-who b{font-weight:500}.rc-who span{color:#8d6d71;font-size:14px}
+.rc-amt{font:500 21px/1 "Cormorant Garamond",serif;white-space:nowrap}
+.rc-meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;color:#8d6d71;margin-top:5px;align-items:center}.rc-meta .code{font-family:ui-monospace,Menlo,monospace;letter-spacing:.03em;color:#5e2a31}
+.pill{padding:2px 8px;border-radius:999px;font-size:11px;font-weight:500}.pill.ok{background:#e6f4ea;color:#1f5130}.pill.warn{background:#fdf1dc;color:#7a4b0b}.pill.done{background:#eee6e7;color:#6b5357}
+.rc-dates{font-size:12px;color:#8d6d71;margin-top:4px}
+.rc-tg{display:flex;gap:8px;margin-top:10px}.maker .tg,.ssheet .tg{min-height:38px;padding:0 14px;font-size:13px;flex:1}
+.maker .tg.on,.ssheet .tg.on{background:#1f5130;border-color:#1f5130;color:#fff}
+.rc-more{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:6px}
+.maker .lk,.ssheet .lk{display:inline-flex;align-items:center;min-height:34px;padding:0;border:0;background:none;color:#a3242b;font-size:13px;text-decoration:underline;text-underline-offset:3px;border-radius:0}.maker .lk.del,.ssheet .lk.del{color:#8d6d71}
+.empty{font-size:14px;color:#8d6d71;text-align:center;margin:10px 0}
+.rgs{font-size:13px;margin:10px 0 0;color:#7a5a5e}.rgs:empty{display:none}.rgs.good{color:#1f5130}.rgs.bad{color:#a3242b}.rgs .lk{margin-left:4px}
+button:disabled{opacity:.55;cursor:default}
+/* ---------- creador y registro v2 ---------- */
+.maker h3{font:500 12px/1.2 Jost;letter-spacing:.14em;text-transform:uppercase;color:#a3242b;margin:22px 0 2px}.maker h3 small{font-weight:400;letter-spacing:.02em;text-transform:none;color:#8d6d71;font-size:12px}
+.serial{display:flex;align-items:center;gap:10px;margin:14px 0 4px;padding:10px 12px;border-radius:12px;background:#f6e9ea}
+.serial span{font-size:12px;color:#8d6d71}.serial b{font:500 17px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;color:#3b1a1f;flex:1}
+.maker .serial button{min-height:36px;width:40px;padding:0;border-radius:10px;font-size:17px;border-color:#e4cfd0}
+.amtrow{display:flex;flex-direction:column;gap:8px}.presets{display:flex;gap:6px;flex-wrap:wrap}.maker .presets button{min-height:34px;padding:0 12px;font-size:13px}
+.vprev{font-size:12.5px;color:#8d6d71;margin:6px 0 0;font-style:italic}
+.send{margin-top:6px}
+.rbtns{display:flex;gap:8px}.maker .rbtns button{min-height:38px;padding:0 14px;font-size:14px}
+.rc-head{all:unset;display:block;width:100%;cursor:pointer;box-sizing:border-box}.rc-head:focus-visible{outline:2px solid #a3242b;outline-offset:4px;border-radius:8px}
+.rc-amt{text-align:right}.rc-amt small{display:block;font:400 12px/1.3 Jost;color:#1f5130;margin-top:3px}
+.rc-det{border-top:1px solid #f0e2e3;margin-top:10px;padding-top:10px}
+.ctl{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
+.ctl-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.ctl .pay,.ctl .amt,.ctl .unote,.ssheet .pay{width:auto;font:15px/1.2 Jost,sans-serif;padding:8px 10px;border:1px solid #e4cfd0;border-radius:10px;background:#fff;color:#3b1a1f;min-height:38px;box-sizing:border-box}
+.ctl .amt{width:84px;text-align:right}.ctl .unote{flex:1;min-width:120px}.ctl .pay{flex:1;min-width:140px}.ssheet .pay{width:100%;margin:6px 0 8px}
+.ctl-l{font-size:13px;color:#6b5357}.ok-t{font-size:13px;color:#1f5130;font-weight:500}
+.hint-w{flex-basis:100%;margin:0;font-size:12px;color:#7a4b0b!important}
+.maker .tg.solid-g,.ssheet .tg.solid-g{background:#a3242b;color:#fff;border-color:#a3242b;flex:0 0 auto}
+.ctl .tg{flex:0 0 auto}
+.rc-info{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:13px;margin:8px 0}.rc-info dt{color:#8d6d71}.rc-info dd{margin:0;color:#3b1a1f;overflow-wrap:anywhere}
+.rc-ed,.rc-log{font-size:13px;margin:6px 0}.rc-ed summary,.rc-log summary{cursor:pointer;color:#a3242b}
+.rc-ed input,.rc-ed textarea{margin:8px 0 0;min-height:0}.rc-ed textarea{min-height:60px}.rc-ed .tg{margin-top:8px;flex:none}
+.rc-log ul{margin:6px 0 0;padding-left:18px;color:#6b5357;max-height:180px;overflow:auto}.rc-log li{margin:2px 0}
+.pill.void{background:#eee;color:#666;text-decoration:line-through}.pill.exp{background:#f3e3f0;color:#6b2f63}
+.vres.exp{background:#f3e3f0;color:#6b2f63}.vres.void{background:#eee;color:#555}
+.staff.exp{color:#e8b8ff;border-color:rgba(232,184,255,.5)}.staff.void{color:#ccc;text-decoration:line-through}
+.ssheet .ctl{margin-top:8px}.sh-msg{margin:6px 0 0!important;font-size:12.5px}.sh-msg:empty{display:none}.sh-msg.bad{color:#a3242b!important}
+.codebox{display:flex;gap:6px}.codebox input{flex:1}.codebox button{min-height:44px;width:46px;padding:0;border-radius:10px;color:#a3242b;border-color:#e4cfd0;font-size:18px}
+.maker .acts .btn{min-height:46px}
+</style>
+
+<script>
+{
+/* textos de la página */
+const T={
+ es:{h:"Un pequeño regalo te espera",s:"Abre tu sobre",start:"Toca el sobre para darle la vuelta",hint:"Desliza por la tira para rasgarla",tap:"Toca para girarla · inclínala con el dedo para ver el holograma",lift:"Suelta para abrir",from:"Con cariño de",book:"Reservar mi cita",ask:"¿Por dónde prefieres escribirnos?",wa:"Hola! Tengo una tarjeta regalo de Mallorca Tattoo Fineline{a} y me gustaría reservar mi cita.",again:"Abrir otra vez",demo:"Tarjeta de ejemplo"},
+ en:{h:"A little gift awaits you",s:"Open your envelope",start:"Tap the envelope to turn it over",hint:"Swipe along the strip to tear it",tap:"Tap to flip · tilt it with your finger to see the hologram",lift:"Release to open",from:"With love from",book:"Book my appointment",ask:"How would you like to reach us?",wa:"Hi! I have a Mallorca Tattoo Fineline gift card{a} and I would like to book my appointment.",again:"Open again",demo:"Sample card"},
+ de:{h:"Ein kleines Geschenk wartet auf dich",s:"Öffne deinen Umschlag",start:"Tippe auf den Umschlag, um ihn umzudrehen",hint:"Wische über den Streifen, um ihn aufzureißen",tap:"Tippen zum Drehen · mit dem Finger neigen für das Hologramm",lift:"Loslassen zum Öffnen",from:"Mit Liebe von",book:"Termin buchen",ask:"Wie möchtest du uns schreiben?",wa:"Hallo! Ich habe einen Geschenkgutschein von Mallorca Tattoo Fineline{a} und möchte einen Termin buchen.",again:"Nochmal öffnen",demo:"Beispielkarte"}
+};
+/* textos de la tarjeta (en inglés se usa el diseño original tal cual) */
+const C={
+ es:{caps:"UN REGALO",cs:56,cl:168,cx:170,scr:"para ti",ss:96,sl:150,sx:172,title:"Un regalo para ti",tl:176,lab:["PARA:","DE:","IMPORTE:"]},
+ de:{caps:"EIN GESCHENK",cs:46,cl:212,cx:182,scr:"für dich",ss:96,sl:168,sx:172,title:"Ein Geschenk für dich",tl:196,lab:["FÜR:","VON:","BETRAG:"]}
+};
+const BASE="https://mallorcatattoofineline.github.io/"; /* la tarjeta del cliente vive en la web propia: claude.ai no pasa el # a la página en iPhone */
+const WA="https://wa.me/34611840484",IG="https://ig.me/m/mallorcatattoofineline",IGP="https://instagram.com/mallorcatattoofineline";
+const SAMPLE={t:"María",f:"Tanja & Julia",a:"150 €",c:"MTF-7K3A-9QMX",l:"es",v:"",demo:1};
+const SM={es:"Que tu nuevo tatuaje te recuerde siempre lo especial que eres.",en:"May your new tattoo always remind you how special you are.",de:"Möge dein neues Tattoo dich immer daran erinnern, wie besonders du bist."};
+const app=document.getElementById('app');
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const enc=o=>{const b=new TextEncoder().encode(JSON.stringify(o));if(typeof BigInt!=='function')return 'g-'+[...b].map(x=>x.toString(16).padStart(2,'0')).join('');let n=0n;for(const x of b)n=(n<<8n)|BigInt(x);return 'k-'+n.toString(36)};
+const dec=h=>{try{let b;if(/^#?k-/.test(h)){let n=0n;for(const c of h.replace(/^#?k-/,''))n=n*36n+BigInt(parseInt(c,36));const a=[];while(n>0n){a.unshift(Number(n&255n));n>>=8n}b=new Uint8Array(a)}else{const x=h.replace(/^#?g-/,'');b=new Uint8Array(x.match(/../g).map(p=>parseInt(p,16)))}return JSON.parse(new TextDecoder().decode(b))}catch(e){return null}};
+/* ---------- sello de los enlaces: si se cambia cualquier dato (importe, nombre, código…) el sello deja de cuadrar ---------- */
+const SHA=(()=>{const K=[],H0=[];const isP=x=>{for(let i=2;i*i<=x;i++)if(x%i===0)return false;return true};for(let n=2,c=0;c<64;n++)if(isP(n)){if(c<8)H0[c]=(Math.sqrt(n)%1)*4294967296|0;K[c++]=(Math.cbrt(n)%1)*4294967296|0}
+ const r=(x,n)=>x>>>n|x<<(32-n);
+ return b=>{const l=b.length,L=((l+72)>>6)<<6,m=new Uint8Array(L);m.set(b);m[l]=128;const v=new DataView(m.buffer);v.setUint32(L-4,l*8>>>0);v.setUint32(L-8,Math.floor(l/536870912));
+  const h=H0.slice(),w=new Int32Array(64);
+  for(let o=0;o<L;o+=64){for(let i=0;i<16;i++)w[i]=v.getInt32(o+i*4);for(let i=16;i<64;i++){const a=w[i-15],c=w[i-2];w[i]=((r(a,7)^r(a,18)^(a>>>3))+w[i-7]+(r(c,17)^r(c,19)^(c>>>10))+w[i-16])|0}
+   let [A,B,C,D,E,F,G,H]=h;for(let i=0;i<64;i++){const t1=(H+(r(E,6)^r(E,11)^r(E,25))+((E&F)^(~E&G))+K[i]+w[i])|0,t2=((r(A,2)^r(A,13)^r(A,22))+((A&B)^(A&C)^(B&C)))|0;H=G;G=F;F=E;E=(D+t1)|0;D=C;C=B;B=A;A=(t1+t2)|0}
+   h[0]=h[0]+A|0;h[1]=h[1]+B|0;h[2]=h[2]+C|0;h[3]=h[3]+D|0;h[4]=h[4]+E|0;h[5]=h[5]+F|0;h[6]=h[6]+G|0;h[7]=h[7]+H|0}
+  const out=new Uint8Array(32),ov=new DataView(out.buffer);h.forEach((x,i)=>ov.setInt32(i*4,x));return out}})();
+const SK=Uint8Array.from('MTF·LLUCMAJOR·fineline·7Q2xVd9pK4sR8mWz'.split('').map((c,i)=>(c.charCodeAt(0)*31+i*17+101)&255));
+const hmac=str=>{const k=new Uint8Array(64);k.set(SK);const ip=k.map(x=>x^54),op=k.map(x=>x^92),msg=new TextEncoder().encode(str);
+ const a=new Uint8Array(64+msg.length);a.set(ip);a.set(msg,64);const ih=SHA(a);const b2=new Uint8Array(96);b2.set(op);b2.set(ih,64);return SHA(b2)};
+const sealOf=p=>{let n=0n;for(const x of hmac('s-'+p).slice(0,12))n=(n<<8n)|BigInt(x);return n.toString(36)};
+/* enlace nuevo: #s-<datos>.<sello> */
+const cardHash=k=>{const p=enc(cardKey(k)).slice(2);return 's-'+p+'.'+sealOf(p)};
+const unseal=h=>{const m=/^#?s-([0-9a-z]+)\.([0-9a-z]+)$/.exec(h);if(!m)return{ok:false,d:null};const d=dec('#k-'+m[1]);
+ const ok=!!d&&typeof d==='object'&&sealOf(m[1])===m[2]&&['t','f','a','c','m','l','v'].every(x=>d[x]==null||typeof d[x]==='string');return{ok,d:d&&typeof d==='object'?d:null}};
+const cardKey=o=>({t:o.t||'',f:o.f||'',a:o.a||'',c:o.c||'',m:o.m||'',l:o.l||'en',v:o.v||''});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const wait=ms=>new Promise(r=>setTimeout(r,RM?0:ms));
+let glintT=0,cardLoop=0;
+
+/* ---------- háptica ---------- */
+const hap=document.createElement('label');hap.className='hap';hap.setAttribute('aria-hidden','true');hap.innerHTML='<input type="checkbox" switch tabindex="-1">';document.body.appendChild(hap);
+const canVib=typeof navigator.vibrate==='function';
+const tick=()=>{try{hap.click()}catch(e){}};
+function feel(ms){if(canVib){try{navigator.vibrate(ms)}catch(e){}}else{const n=Array.isArray(ms)?Math.ceil(ms.length/2):1;tick();for(let i=1;i<n;i++)setTimeout(tick,i*60)}}
+
+/* ---------- sonido: banda sonora original sintetizada (Re mayor pentatónico) ---------- */
+let AC=null,noise=null,muted=false,BUS=null,VERB=null;
+try{muted=localStorage.getItem('mtfMute')==='1'}catch(e){}
+let MASTER=null;function bindMute(){const b=$('#mute');if(!b)return;const paint=()=>{b.textContent=muted?'×':'♪';b.setAttribute('aria-pressed',muted);const ML={es:['Silenciar','Activar sonido'],en:['Mute sound','Turn sound on'],de:['Ton aus','Ton an']}[document.documentElement.lang]||['Silenciar','Activar sonido'];b.setAttribute('aria-label',ML[muted?1:0])};paint();b.onclick=()=>{muted=!muted;paint();if(MASTER)MASTER.gain.setTargetAtTime(muted?0:1.5,AC.currentTime,.06);try{localStorage.setItem('mtfMute',muted?'1':'0')}catch(e){}if(!muted){ac();SFX.glint()}}}
+function ac(){
+ if(!AC){try{
+  AC=new(window.AudioContext||window.webkitAudioContext)();
+  const b=AC.createBuffer(1,AC.sampleRate,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;noise=b;
+  /* bus maestro: compresor suave + reverb de sala generada */
+  const comp=AC.createDynamicsCompressor();comp.threshold.value=-16;comp.knee.value=12;comp.ratio.value=4;comp.attack.value=.004;comp.release.value=.25;
+  const master=AC.createGain();master.gain.value=muted?0:1.5;MASTER=master;const soft=AC.createBiquadFilter();soft.type='lowpass';soft.frequency.value=9500;soft.Q.value=.5;comp.connect(soft).connect(master).connect(AC.destination);
+  BUS=AC.createGain();BUS.connect(comp);
+  const len=Math.floor(AC.sampleRate*3.2),ir=AC.createBuffer(2,len,AC.sampleRate);
+  for(let c=0;c<2;c++){const ch=ir.getChannelData(c);let lp=0;for(let i=0;i<len;i++){lp=lp*.55+(Math.random()*2-1)*.45;ch[i]=lp*Math.pow(1-i/len,2.8)}}
+  const conv=AC.createConvolver();conv.buffer=ir;VERB=AC.createGain();VERB.gain.value=.55;VERB.connect(conv).connect(comp);
+ }catch(e){AC=null}}
+ if(AC&&AC.state!=='running'){try{AC.resume()}catch(e){}}
+ return AC}
+/* iOS solo desbloquea el audio web con un toque completo (touchend/click), no al empezar a arrastrar */
+const UNLOCK=['touchend','pointerup','click','keydown'];
+function unlock(){ac();if(!AC)return;try{const b=AC.createBuffer(1,1,22050),s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);s.start(0)}catch(e){}
+ if(AC.state==='running')UNLOCK.forEach(ev=>document.removeEventListener(ev,unlock,true))}
+UNLOCK.forEach(ev=>document.addEventListener(ev,unlock,{capture:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden){try{const q=AC.suspend();if(q&&q.catch)q.catch(()=>{})}catch(e){}}else{try{const q=AC.resume();if(q&&q.catch)q.catch(()=>{})}catch(e){}UNLOCK.forEach(ev=>document.addEventListener(ev,unlock,{capture:true,passive:true}))}});
+const NOTE=n=>440*Math.pow(2,n/12);           /* n = semitonos desde La4 */
+const PENTA=[0,2,4,7,9];                       /* Re Mi Fa# La Si */
+const pn=(i,oct=5)=>{const o=Math.floor(i/5),k=((i%5)+5)%5;return NOTE(-7+12*(oct-4+o)+PENTA[k])}; /* pn(0,5)=Re5 */
+function out(node,pan=0,wet=1){let n=node;if(AC.createStereoPanner&&pan){const p=AC.createStereoPanner();p.pan.value=pan;n.connect(p);n=p}n.connect(BUS);if(wet){const w=AC.createGain();w.gain.value=wet;n.connect(w).connect(VERB)}}
+function envG(g,t,a,peak,dec){g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(peak,.0002),t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+dec)}
+/* campana FM: brillo cristalino */
+function bell(f,t,{dur=1.6,vol=.1,ratio=3.5,index=1.8,pan=0,wet=1}={}){f*=1+(Math.random()-.5)*.006;const a=AC,o=a.createOscillator(),m=a.createOscillator(),mg=a.createGain(),g=a.createGain(),o2=a.createOscillator(),g2=a.createGain();
+ o.frequency.value=f;m.frequency.value=f*ratio;mg.gain.setValueAtTime(f*index,t);mg.gain.exponentialRampToValueAtTime(f*.02+1,t+dur*.5);m.connect(mg).connect(o.frequency);
+ o2.frequency.value=f*2.002;envG(g2,t,.002,vol*.25,dur*.5);o2.connect(g2);
+ envG(g,t,.003,vol,dur);o.connect(g);const mix=a.createGain();g.connect(mix);g2.connect(mix);out(mix,pan,wet);
+ [o,m,o2].forEach(x=>{x.start(t);x.stop(t+dur+.1)})}
+/* pulsación de madera suave (progreso del rasgado) */
+function pluck(f,t,vol=.06,pan=0){f*=1+(Math.random()-.5)*.008;const a=AC,o=a.createOscillator(),g=a.createGain(),f2=a.createBiquadFilter();o.type='triangle';o.frequency.setValueAtTime(f*1.01,t);o.frequency.exponentialRampToValueAtTime(f,t+.04);f2.type='lowpass';f2.frequency.value=f*4;envG(g,t,.002,vol,.22);o.connect(f2).connect(g);out(g,pan,.5);o.start(t);o.stop(t+.3)}
+/* colchón de acorde cálido */
+function pad(freqs,t,{att=.25,hold=.6,rel=2,vol=.035}={}){const a=AC,lp=a.createBiquadFilter(),g=a.createGain();lp.type='lowpass';lp.Q.value=.7;lp.frequency.setValueAtTime(700,t);lp.frequency.exponentialRampToValueAtTime(3600,t+att+.3);lp.frequency.exponentialRampToValueAtTime(1200,t+att+hold+rel);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+att);g.gain.setValueAtTime(vol,t+att+hold);g.gain.exponentialRampToValueAtTime(.0001,t+att+hold+rel);lp.connect(g);out(g,0,1.2);
+ freqs.forEach(f=>[-7,7].forEach(c=>{const o=a.createOscillator();o.type='sawtooth';o.frequency.value=f;o.detune.value=c;o.connect(lp);o.start(t);o.stop(t+att+hold+rel+.1)}))}
+function noiseBurst(t,{type='bandpass',f=2000,q=1,vol=.2,dur=.08,f2=null,pan=0,wet=.4}={}){const a=AC,s=a.createBufferSource();s.buffer=noise;s.loop=true;const fl=a.createBiquadFilter();fl.type=type;fl.Q.value=q;fl.frequency.setValueAtTime(f,t);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t+dur);const g=a.createGain();envG(g,t,.002,vol,dur);s.connect(fl).connect(g);out(g,pan,wet);s.start(t,Math.random()*.5);s.stop(t+dur+.05)}
+function sub(t,{from=130,to=38,vol=.5,dur=.45}={}){const a=AC,o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(from,t);o.frequency.exponentialRampToValueAtTime(to,t+dur*.6);envG(g,t,.004,vol,dur);o.connect(g);out(g,0,0);o.start(t);o.stop(t+dur+.05)}
+const rp=()=>(Math.random()-.5)*1.2;
+
+/* timbres finos: piano de fieltro, arpa y celesta */
+function felt(f,t,{vol=.05,dur=1.8,pan=0,wet=1,bright=2400}={}){f*=1+(Math.random()-.5)*.004;const a=AC,lp=a.createBiquadFilter(),g=a.createGain();lp.type='lowpass';lp.frequency.setValueAtTime(bright,t);lp.frequency.exponentialRampToValueAtTime(Math.max(300,bright*.3),t+dur);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(vol*.35,t+.25);g.gain.exponentialRampToValueAtTime(.0001,t+dur);lp.connect(g);out(g,pan,wet);
+ [[1,'sine',1],[2,'triangle',.28],[3,'sine',.08]].forEach(([m,ty,v])=>{const o=a.createOscillator(),og=a.createGain();o.type=ty;o.frequency.value=f*m;og.gain.value=v;o.connect(og).connect(lp);o.start(t);o.stop(t+dur+.05)})}
+const harp=(f,t,o={})=>felt(f,t,Object.assign({dur:1.2,bright:3600},o));
+const celesta=(f,t,o={})=>bell(f,t,Object.assign({ratio:4,index:.55,dur:1.8},o));
+function warm(freqs,t,{att=.4,hold=.6,rel=2.6,vol=.03,from=500,to=2200}={}){const a=AC,lp=a.createBiquadFilter(),g=a.createGain();lp.type='lowpass';lp.frequency.setValueAtTime(from,t);lp.frequency.exponentialRampToValueAtTime(to,t+att+.2);lp.frequency.exponentialRampToValueAtTime(from,t+att+hold+rel);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+att);g.gain.setValueAtTime(vol,t+att+hold);g.gain.exponentialRampToValueAtTime(.0001,t+att+hold+rel);lp.connect(g);out(g,0,1.3);
+ freqs.forEach(f=>[-5,5].forEach(c=>{const o=a.createOscillator();o.type='triangle';o.frequency.value=f;o.detune.value=c;o.connect(lp);o.start(t);o.stop(t+att+hold+rel+.1)}))}
+/* ---------- banda sonora original MTF: piezas renderizadas con piano y cuerdas reales (VSCO 2, dominio público) ---------- */
+const CUE={},LULL_T=[0,.62,1.2,1.8,2.95,3.55,5.6,6.2,6.75,7.4,8.25,8.95,9.6,10.4];
+let TEN=null,REV=null,LUL=[],lulTimers=[],tickOn=false,revT0=0;const LO=7.6;
+(async()=>{try{const OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;const oc=new OC(2,44100,44100);
+ const dec=b=>new Promise((res,rej)=>{const p=oc.decodeAudioData(b,res,rej);if(p&&p.then)p.then(res,rej)});
+ for(const n of ['reveal','flip','tension','lull']){try{CUE[n]=await dec(await (await fetch('snd/'+n+'.mp3')).arrayBuffer())}catch(e){}}}catch(e){}})();
+function cue(n,{vol=1,at=0,fade=0}={}){const a=ac();if(!a||!CUE[n])return null;const t=a.currentTime+at,s=a.createBufferSource(),g=a.createGain();s.buffer=CUE[n];
+ if(fade){g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+fade)}else g.gain.setValueAtTime(vol,t);s.connect(g);g.connect(BUS);s.start(t);return{s,g}}
+function fadeOut(n,d=.6){if(!n||!AC)return;try{const t=AC.currentTime;n.g.gain.cancelScheduledValues(t);n.g.gain.setValueAtTime(Math.max(n.g.gain.value,.0002),t);n.g.gain.exponentialRampToValueAtTime(.0001,t+d);n.s.stop(t+d+.05)}catch(e){}}
+const SFX={
+ ready(){},
+ /* papel, discreto */
+ grain(k){if(!AC||AC.state!=='running')return;const a=AC;const t=a.currentTime;noiseBurst(t,{f:1500+Math.random()*3000,q:.9,vol:.03+.12*k,dur:.02+Math.random()*.035,pan:rp()*.3,wet:.06});if(Math.random()<.35)noiseBurst(t+.004,{f:320+Math.random()*300,q:1.4,vol:.035+.06*k,dur:.03,wet:0})},
+ /* al empezar a rasgar, las cuerdas aparecen muy despacio */
+ tearTick(i){if(tickOn||!AC||AC.state!=='running')return;tickOn=true;TEN=cue('tension',{vol:.32,fade:.4})},
+ cancel(){tickOn=false;fadeOut(TEN,.8);TEN=null},
+ /* fin del rasgado: solo el chasquido del papel */
+ pop(){if(!AC||AC.state!=='running')return;const a=AC;noiseBurst(a.currentTime,{type:'highpass',f:2400,vol:.06,dur:.05,wet:.3})},
+ /* la apertura completa (piano y cuerdas), sincronizada con la animación */
+ reveal(){tickOn=false;fadeOut(TEN,1.6);TEN=null;fadeOut(REV,.3);REV=cue('reveal',{vol:.95});revT0=performance.now()},
+ riser(){},bloom(){},flourish(){},settle(){},
+ flip(){const a=ac();if(!a)return;noiseBurst(a.currentTime,{f:350,f2:1800,q:.9,vol:.04,dur:.36,wet:.4,pan:rp()*.5});cue('flip',{vol:.42})},
+ /* nana: el tema en piano solo; cada nota enciende un destello */
+ /* nana: ya forma parte de la pieza de apertura (sin empalmes); luego se repite sola una vez. Cada nota enciende un destello */
+ lullaby(onNote){lulTimers.forEach(clearTimeout);lulTimers=[];const now=performance.now(),base=revT0||now;
+  LULL_T.forEach(x=>{const d=base+(LO+x)*1000-now;if(d>0)lulTimers.push(setTimeout(onNote,d))});
+  const again=base+30000-now;lulTimers.push(setTimeout(()=>{const n=cue('lull',{vol:.23,fade:1.2});if(n)LUL.push(n);LULL_T.forEach(x=>lulTimers.push(setTimeout(onNote,x*1000)))},again))},
+ stopLullaby(){lulTimers.forEach(clearTimeout);lulTimers=[];LUL.forEach(n=>fadeOut(n,.4));LUL=[];fadeOut(REV,.5);REV=null;fadeOut(TEN,.3);TEN=null;tickOn=false},
+ glint(){}
+};
+const grain=k=>SFX.grain(k);
+
+/* ---------- sprites de luz ---------- */
+function sprite(sz,draw){const c=document.createElement('canvas');c.width=c.height=sz;draw(c.getContext('2d'),sz);return c}
+const SP={
+ glow:(rgb)=>sprite(64,(x,s)=>{const g=x.createRadialGradient(s/2,s/2,0,s/2,s/2,s/2);g.addColorStop(0,`rgba(${rgb},1)`);g.addColorStop(.25,`rgba(${rgb},.55)`);g.addColorStop(1,`rgba(${rgb},0)`);x.fillStyle=g;x.fillRect(0,0,s,s)}),
+ flare:(rgb)=>sprite(128,(x,s)=>{const c=s/2;let g=x.createRadialGradient(c,c,0,c,c,c*.28);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.35,`rgba(${rgb},.7)`);g.addColorStop(1,`rgba(${rgb},0)`);x.fillStyle=g;x.fillRect(0,0,s,s);
+  const ray=(a,len,w)=>{x.save();x.translate(c,c);x.rotate(a);const lg=x.createLinearGradient(-len,0,len,0);lg.addColorStop(0,`rgba(${rgb},0)`);lg.addColorStop(.5,'rgba(255,255,255,.95)');lg.addColorStop(1,`rgba(${rgb},0)`);x.fillStyle=lg;x.beginPath();x.moveTo(-len,0);x.quadraticCurveTo(0,-w,len,0);x.quadraticCurveTo(0,w,-len,0);x.fill();x.restore()};
+  ray(0,c,2.6);ray(Math.PI/2,c,2.6);ray(Math.PI/4,c*.45,1.4);ray(-Math.PI/4,c*.45,1.4)})
+};
+const S={gw:SP.glow('255,255,255'),gp:SP.glow('255,170,180'),fw:SP.flare('255,220,225'),fp:SP.flare('255,150,170'),fg:SP.flare('255,215,170')};
+
+/* ---------- fondo vivo: bokeh + estrellas con destello ---------- */
+const bg=$('#bg'),bx=bg.getContext('2d');let BW=0,BH=0,DPR=1,stars=[],boke=[],shoot=null;
+let lastBW=0;
+function bsize(){DPR=Math.min(2,devicePixelRatio||1);const nw=innerWidth,nh=innerHeight;for(const c of [bg,$('#fx')]){c.width=nw*DPR;c.height=nh*DPR}
+ if(nw===lastBW&&stars.length&&BH){const k=nh/BH;for(const o of stars)o.y*=k;for(const o of boke)o.y*=k;BH=nh;return}
+ lastBW=BW=nw;BH=nh;
+ stars=Array.from({length:Math.round(BW*BH/9000)},(_,i)=>({x:Math.random()*BW,y:Math.random()*BH,s:Math.random()<.14?14+Math.random()*16:2+Math.random()*3.5,p:Math.random()*6.28,v:.6+Math.random()*1.4,r:Math.random()*.6,c:Math.random()<.3?'fg':(Math.random()<.5?'fw':'fp')}));
+ boke=Array.from({length:9},()=>({x:Math.random()*BW,y:Math.random()*BH,r:40+Math.random()*90,vx:(Math.random()-.5)*.12,vy:-.05-Math.random()*.1,a:.05+Math.random()*.07}))}
+bsize();addEventListener('resize',bsize);
+let boost=0,nextShoot=2500;
+
+function bgLoop(t){bx.setTransform(DPR,0,0,DPR,0,0);bx.clearRect(0,0,BW,BH);bx.globalCompositeOperation='lighter';
+ for(const b of boke){b.x+=b.vx;b.y+=b.vy;if(b.y<-b.r)b.y=BH+b.r;if(b.x<-b.r)b.x=BW+b.r;if(b.x>BW+b.r)b.x=-b.r;bx.globalAlpha=b.a*(1+boost);bx.drawImage(S.gp,b.x-b.r,b.y-b.r,b.r*2,b.r*2)}
+ for(const s of stars){const tw=.5+.5*Math.sin(t/1000*s.v+s.p);const a=(s.s>10?tw**3:.25+.75*tw)*(1+boost*.6);bx.globalAlpha=Math.min(1,a);
+  if(s.s>10){const z=s.s*(.6+.4*tw);bx.save();bx.translate(s.x,s.y);bx.rotate(s.r+t/9000);bx.drawImage(S[s.c],-z,-z,z*2,z*2);bx.restore()}else bx.drawImage(S.gw,s.x-s.s,s.y-s.s,s.s*2,s.s*2)}
+ if(!shoot&&t>nextShoot){const dir=Math.random()<.5?1:-1,tilt=.1+Math.random()*.28;shoot={x:dir>0?Math.random()*BW*.55:BW*.45+Math.random()*BW*.55,y:Math.random()*BH*.45,a:dir>0?tilt:Math.PI-tilt,dist:BW*(.35+Math.random()*.3),len:70+Math.random()*90,dur:550+Math.random()*450,t0:t}}
+ if(shoot){const L=(t-shoot.t0)/shoot.dur;if(L>=1){shoot=null;nextShoot=t+2500+Math.random()*5000}else{const e=L*(2-L),cs=Math.cos(shoot.a),sn=Math.sin(shoot.a),hx=shoot.x+cs*shoot.dist*e,hy=shoot.y+sn*shoot.dist*e,tl=shoot.len*Math.min(1,L*4),tx=hx-cs*tl,ty=hy-sn*tl,al=Math.sin(Math.PI*Math.min(1,L*1.1));
+  const g=bx.createLinearGradient(tx,ty,hx,hy);g.addColorStop(0,'rgba(255,220,228,0)');g.addColorStop(1,`rgba(255,246,246,${.85*al})`);bx.globalAlpha=1;bx.strokeStyle=g;bx.lineCap='round';bx.lineWidth=1.6;bx.beginPath();bx.moveTo(tx,ty);bx.lineTo(hx,hy);bx.stroke();
+  bx.globalAlpha=.9*al;bx.drawImage(S.gw,hx-5,hy-5,10,10)}}
+ boost*=.985;if(!RM)requestAnimationFrame(bgLoop)}
+requestAnimationFrame(bgLoop);
+
+/* ---------- partículas ---------- */
+const cv=$('#fx'),cx=cv.getContext('2d');let P=[],running=false;
+function emit(o){if(RM)return;P.push(Object.assign({t:0,max:50,g:.12,dr:.97,s:2,k:'spark',rot:Math.random()*6.28,vr:(Math.random()-.5)*.2},o));if(!running){running=true;requestAnimationFrame(step)}}
+function sparks(x,y,n,spread=6.28,dir=0,speed=6){for(let i=0;i<n;i++){const a=dir+(Math.random()-.5)*spread,v=speed*(.4+Math.random());emit({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,max:28+Math.random()*30,s:1+Math.random()*1.6,c:Math.random()<.5?'255,255,255':'255,205,200'})}}
+function flares(x,y,n,r=160){for(let i=0;i<n;i++){const a=Math.random()*6.28,v=1+Math.random()*r/45;emit({k:'flare',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-.6,g:.02,dr:.955,max:55+Math.random()*45,s:10+Math.random()*22,sp:['fw','fp','fg'][i%3]})}}
+function glitter(x,y,n,r=200){for(let i=0;i<n;i++){const a=Math.random()*6.28,v=1.5+Math.random()*r/35;emit({k:'glit',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,g:.06,dr:.965,max:80+Math.random()*60,s:3+Math.random()*4,vr:(Math.random()-.5)*.35,ph:Math.random()*6.28,c:Math.random()<.5?'255,236,214':'255,196,204'})}}
+function step(){cx.setTransform(DPR,0,0,DPR,0,0);cx.clearRect(0,0,BW,BH);cx.globalCompositeOperation='lighter';
+ P=P.filter(p=>{p.t++;p.vx*=p.dr;p.vy=p.vy*p.dr+p.g;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;const L=1-p.t/p.max;if(L<=0)return false;
+  if(p.k==='spark'){cx.globalAlpha=L;cx.strokeStyle=`rgb(${p.c})`;cx.lineWidth=p.s;cx.lineCap='round';cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(p.x-p.vx*2.4,p.y-p.vy*2.4);cx.stroke();cx.globalAlpha=L*.7;cx.drawImage(S.gp,p.x-p.s*5,p.y-p.s*5,p.s*10,p.s*10)}
+  else if(p.k==='flare'){const z=p.s*Math.sin(Math.PI*Math.min(1,p.t/p.max*1.15))*(0.8+.2*Math.sin(p.t*.5));cx.globalAlpha=Math.min(1,L*1.4);cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot*.3);cx.drawImage(S[p.sp],-z,-z,z*2,z*2);cx.restore()}
+  else{const fl=Math.abs(Math.cos(p.rot*2+p.ph));cx.globalAlpha=L*(.25+.75*fl**4);cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);cx.fillStyle=`rgb(${p.c})`;cx.fillRect(-p.s/2,-p.s*fl/2-.3,p.s,p.s*fl+.6);cx.restore();if(fl>.92){cx.globalAlpha=L*.8;cx.drawImage(S.fw,p.x-p.s*2.5,p.y-p.s*2.5,p.s*5,p.s*5)}}
+  return true});
+ if(P.length)requestAnimationFrame(step);else{running=false;cx.clearRect(0,0,BW,BH)}}
+
+/* textura de purpurina para el holo */
+const glitURL=(()=>{const c=sprite(180,(x,s)=>{for(let i=0;i<520;i++){const v=150+Math.random()*105;x.fillStyle=`rgba(${v},${v},${v},${.4+Math.random()*.6})`;const z=Math.random()<.85?1:2;x.fillRect(Math.random()*s,Math.random()*s,z,z)}});return c.toDataURL()})();
+document.documentElement.style.setProperty('--glit',`url(${glitURL})`);
+
+/* ---------- tarjeta ---------- */
+/* Banda holográfica de seguridad (inspirada en los OVD de los billetes): cambio de color con el ángulo,
+   imagen latente que alterna entre el número de serie y la marca, microtexto y guilloché. */
+let holoN=0;
+function serialOf(d){if(d.c)return String(d.c);let h=2166136261;for(const ch of JSON.stringify([d.t,d.f,d.a,d.m]))h=Math.imul(h^ch.charCodeAt(0),16777619)>>>0;const b=h.toString(36).toUpperCase().padStart(8,'0');return 'MTF-'+b.slice(0,4)+'-'+b.slice(4,8)}
+function holoSVG(serial){
+ /* Número de serie latente: casi invisible con la tarjeta plana; al inclinarla aparece con tinta holográfica
+    (arcoíris que cambia con el ángulo, líneas de difracción y un destello que recorre las cifras). Sin banda ni recuadro. */
+ const k='h'+(++holoN),X=280.4,Y=184.2,T='Nº '+esc(serial),
+  font=`x="${X}" y="${Y}" text-anchor="end" font-family="Jost,sans-serif" font-weight="500" font-size="8.6" letter-spacing="1.35"`;
+ return `<defs>
+  <linearGradient id="${k}r" x1="0" y1="0" x2=".14" y2=".05" spreadMethod="reflect"><stop offset="0" stop-color="#e0306f"/><stop offset=".2" stop-color="#f08a12"/><stop offset=".4" stop-color="#16b48a"/><stop offset=".6" stop-color="#1c86e8"/><stop offset=".8" stop-color="#7a43e6"/><stop offset="1" stop-color="#e0306f"/></linearGradient>
+  <linearGradient id="${k}g" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <pattern id="${k}p" width="1.6" height="1.6" patternUnits="userSpaceOnUse" patternTransform="rotate(62)"><rect width=".45" height="1.6" fill="#fff"/></pattern>
+  <clipPath id="${k}c"><text ${font}>${T}</text></clipPath></defs>
+  <g class="holo" aria-label="${T}">
+   <text class="hlat" ${font} fill="#9c4a55">${T}</text>
+   <text class="hemb" ${font} fill="#fff" transform="translate(-.25,-.3)">${T}</text>
+   <g class="hcol" clip-path="url(#${k}c)">
+    <rect class="hsw" x="-40" y="170" width="520" height="20" fill="url(#${k}r)"/>
+    <rect class="hdf" x="120" y="170" width="330" height="20" fill="url(#${k}p)"/>
+    <rect class="hgl" x="150" y="170" width="26" height="20" fill="url(#${k}g)"/>
+   </g>
+  </g>`}
+function cardHTML(d){
+ const HOLO=holoSVG(serialOf(d));
+ const l=C[d.l];
+ const vals=`<g font-family="Cormorant Garamond,serif" font-style="italic" font-weight="500" font-size="15" fill="#7d3434"><text class="vT" y="104.8"></text><text class="vF" y="133.1"></text><text class="vA" y="161.3"></text></g>`;
+ if(!l)return `<div class="inner">
+  <div class="face f"><img src="img/card-front.webp" alt="A gift for you" draggable="false"><i class="foil"></i><i class="glare"></i></div>
+  <div class="face b"><img src="img/card-back.webp" alt="" draggable="false"><svg viewBox="0 0 336 192">${vals}${HOLO}</svg><i class="foil"></i><i class="glare"></i></div></div>`;
+ return `<div class="inner">
+  <div class="face f"><img src="img/card-front-blank.webp" alt="" draggable="false"><svg viewBox="0 0 336 192" aria-label="${esc(l.caps)} ${esc(l.scr)}">
+   <text x="${l.cx}" y="88" text-anchor="middle" font-family="Bodoni Moda,serif" font-size="${l.cs}" font-weight="500" fill="#fffbf7" textLength="${l.cl}" lengthAdjust="spacingAndGlyphs">${esc(l.caps)}</text>
+   <text x="${l.sx}" y="121" text-anchor="middle" font-family="Herr Von Muellerhoff,cursive" font-size="${l.ss}" fill="#be6262" stroke="#be6262" stroke-width=".35" textLength="${l.sl}" lengthAdjust="spacingAndGlyphs">${esc(l.scr)}</text></svg><i class="foil"></i><i class="glare"></i></div>
+  <div class="face b"><img src="img/card-back-blank.webp" alt="" draggable="false"><svg viewBox="0 0 336 192">
+   <text x="166" y="58" text-anchor="middle" font-family="Herr Von Muellerhoff,cursive" font-size="50" fill="#be6262" stroke="#be6262" stroke-width=".3" textLength="${l.tl}" lengthAdjust="spacingAndGlyphs">${esc(l.title)}</text>
+   <g font-family="Cormorant Garamond,serif" font-weight="500" font-size="13.4" fill="#545454"><text class="lT" x="66.8" y="104.4">${esc(l.lab[0])}</text><text class="lF" x="66.8" y="132.7">${esc(l.lab[1])}</text><text class="lA" x="66.8" y="160.9">${esc(l.lab[2])}</text></g>${vals}${HOLO}</svg><i class="foil"></i><i class="glare"></i></div></div>`;
+}
+function fillValues(card,d){
+ const fixed={vT:93,vF:112,vA:132};
+ [['T',d.t],['F',d.f],['A',d.a]].forEach(([k,v])=>{const e=$('.v'+k,card);if(!e)return;e.textContent=v||'';
+  const lab=$('.l'+k,card);const x=lab?66.8+lab.getComputedTextLength()+5:fixed['v'+k];e.setAttribute('x',x);
+  let fs=15;e.setAttribute('font-size',fs);const max=276-x;while(e.getComputedTextLength()>max&&fs>8){fs-=.5;e.setAttribute('font-size',fs)}})
+}
+
+function gift(d){
+ const L=T[d.l]||T.es;document.documentElement.lang=d.l||'es';
+ if(d.demo)d=Object.assign({},d,{m:SM[d.l]||SM.es});
+ app.className='';
+ app.innerHTML=`
+  <div class="top">${d.demo?`<div class="langs" role="group" aria-label="Idioma · Language · Sprache">${['es','en','de'].map(k=>`<button data-l="${k}" aria-pressed="${k===d.l}">${k.toUpperCase()}</button>`).join('')}</div>`:''}<button class="mute" id="mute" aria-label="Sonido">♪</button></div>
+  <div class="head"><p class="brand">MALLORCA TATTOO FINELINE</p>
+  <h1>${esc(L.h)}</h1><div class="sub">${esc(L.s)}</div></div>
+  <div class="stage" id="stage">
+   <div class="rays" id="rays"></div><div class="halo" id="halo"></div>
+   <div class="env ready" id="env">
+    <div class="back"></div><img class="stub" src="img/stub.webp" alt="" draggable="false"><div class="glow" id="glow"></div>
+    <div class="card" id="card">${cardHTML(d)}</div>
+    <img class="front" src="img/front.webp" alt="Mallorca Tattoo Fineline · Gift Card" draggable="false">
+    <svg class="edge" viewBox="0 0 100 62" preserveAspectRatio="none"><polyline points="0,22 6,28 94,28 100,22" fill="none" stroke="rgba(90,30,30,.16)" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="0" y1="13.1" x2="100" y2="13.1" stroke="rgba(90,30,30,.08)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
+    <div class="sheen"></div>
+    <div class="leak" id="leak"></div>
+    <div class="strip pulse" id="strip" role="button" tabindex="0" aria-label="${esc(L.hint)}"><div class="tabk">›</div><img src="img/strip.webp" alt="" draggable="false"><i class="perf t"></i><i class="perf b"></i></div>
+    <div class="piece" id="piece"><div class="tabk">›</div><img src="img/strip.webp" alt=""></div>
+    <div class="tip" id="tip"></div><div class="finger" id="finger"></div>
+   </div>
+   <div class="hint" id="hint">${esc(L.hint)}</div>
+  </div>
+  <section class="result" id="res" aria-live="polite">
+   <p class="tap">${esc(L.tap)}</p>
+   ${d.m?`<p class="msg">${esc(d.m)}</p>`:''}${d.f?`<p class="who">${esc(L.from)} ${esc(d.f)}</p>`:''}
+   <p class="valid">${esc(d.v||'')}</p>
+   <div class="acts"><button class="solid" id="bookBtn" aria-expanded="false" aria-controls="book">${esc(L.book)}</button><button id="again">${esc(L.again)}</button></div>
+   <div class="book" id="book" hidden><p>${esc(L.ask)}</p>
+    <div class="acts"><a class="btn ch" href="${WA}?text=${encodeURIComponent(L.wa.replace('{a}',(d.a||d.c)?' ('+[d.a,d.c].filter(Boolean).join(' · ')+')':''))}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5 5.3 16A8 8 0 1 1 8.4 18.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 9.5c.3 2 2.2 4 4.5 4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>WhatsApp</a>
+    <a class="btn ch" href="${IG}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16.6" cy="7.4" r="1" fill="currentColor"/></svg>Instagram</a></div>
+    <p class="handle">@mallorcatattoofineline · +34 611 84 04 84</p></div>
+   <div class="foot">MALLORCA TATTOO FINELINE</div>
+   <div class="addr">Carrer de la Constitució 27 · Llucmajor</div>
+   
+   ${d.demo?`<div class="demo">${esc(L.demo)}</div>`:''}
+  </section>`;
+ fillValues($('#card'),d);bindMute();
+ document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>{reset();gift(Object.assign({},d,{l:b.dataset.l}))});
+ tear(d);
+ $('#again').onclick=()=>{reset();gift(d);scrollTo(0,0);staffBar(d)};
+ $('#bookBtn').onclick=()=>{const b=$('#book'),o=b.hidden;b.hidden=!o;$('#bookBtn').setAttribute('aria-expanded',o);if(o){feel(8);cue('flip',{vol:.22});setTimeout(()=>b.scrollIntoView({behavior:'smooth',block:'nearest'}),60)}};
+}
+function reset(){app.className='';for(const u of [regUnsub,staffUnsub])if(u)try{u()}catch(e){}regUnsub=staffUnsub=null;SFX.stopLullaby();clearInterval(glintT);cancelAnimationFrame(cardLoop);document.querySelectorAll('.fly,body>.env').forEach(n=>n.remove());$('#mood').style.opacity=0;P=[]}
+
+function tear(d){
+ const LL=T[d.l]||T.es;let ready=true,pending=false;
+ const envEl=$('#env'),strip=$('#strip'),piece=$('#piece'),leak=$('#leak'),tip=$('#tip'),glow=$('#glow'),hint=$('#hint'),finger=$('#finger');
+ let p=0,tp=0,drag=false,done=false,x0=0,p0=0,lastFeel=0,lastGrain=0,raf=0,fy=0;
+ const teeth=Array.from({length:11},()=>Math.random());
+ const zig=(X,H)=>teeth.map((r,i)=>`${(X+(i%2?3+r*4:-r*2)).toFixed(1)}px ${(i/(teeth.length-1)*H).toFixed(1)}px`);
+ function draw(){
+  const W=strip.clientWidth,H=strip.clientHeight,tab=W*.092,X=tab+p*(W-tab);
+  if(p<=.001){strip.style.clipPath='';piece.style.display='none';leak.style.opacity=0;tip.style.opacity=0;glow.style.opacity=0;return}
+  const z=zig(X,H);
+  strip.style.clipPath=`polygon(${z.join(',')},${W}px ${H}px,${W}px 0)`;
+  piece.style.display='block';piece.style.clipPath=`polygon(0 0,${z.join(',')},0 ${H}px)`;
+  const ang=Math.max(4,Math.min(34,6+p*26-fy*.15));
+  piece.style.transformOrigin=`${X}px 50%`;piece.style.transform=`translateY(${-p*9}px) rotate(${ang}deg)`;
+  const off=-.09*envEl.clientWidth;
+  leak.style.left='0px';leak.style.width=Math.max(0,X+off)+'px';leak.style.opacity=Math.min(1,p*4)*(.75+Math.random()*.25);
+  tip.style.left=(off+X)+'px';tip.style.top='13.871%';tip.style.opacity=drag?1:.6;tip.style.transform=`scale(${.8+Math.random()*.5})`;
+  glow.style.opacity=Math.min(.9,p*1.4);boost=Math.max(boost,p*.8);
+ }
+ function loop(){
+  const prev=p;p+=(tp-p)*.32;if(Math.abs(tp-p)<.0005)p=tp;draw();
+  const dp=p-prev;
+  if(dp>0){const r=strip.getBoundingClientRect(),W=strip.clientWidth,tab=W*.092,sx=r.width/W,X=tab+p*(W-tab),px=r.left+X*sx,py=r.top+r.height/2;
+   sparks(px,py,Math.min(6,1+dp*260),Math.PI*.9,-Math.PI/2-.4,5);if(Math.random()<dp*30)flares(px,py-4,1,40);if(Math.random()<.3)glitter(px,py,1,60);
+   if(p-lastGrain>.006){grain(Math.min(1,dp*40));lastGrain=p}
+   if(p-lastFeel>.045){feel(9);SFX.tearTick(Math.floor(p*11));lastFeel=p}}
+  if(p>=.999&&!done)return finish();
+  if(drag||Math.abs(tp-p)>.0005)raf=requestAnimationFrame(loop);else raf=0;
+ }
+ const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};
+
+ function start(e){if(done)return;if(!ready){envEl.animate([{rotate:'0deg'},{rotate:'-1.2deg'},{rotate:'1deg'},{rotate:'0deg'}],{duration:320});return}drag=true;unlock();tick();feel(6);x0=e.clientX;fy=0;p0=tp;envEl.style.animation='none';finger.style.display='none';strip.classList.remove('pulse');hint.style.opacity=0;try{strip.setPointerCapture(e.pointerId)}catch(_){}kick()}
+ function move(e){if(!drag)return;const W=strip.getBoundingClientRect().width;let want=Math.max(0,Math.min(1,p0+(e.clientX-x0)/(W*.9)));tp=Math.max(tp,Math.min(want,tp+.06));fy=e.movementY||0;kick()}
+ function startReveal(){const go=()=>{SFX.reveal();reveal(d)};if(AC&&AC.state!=='running'){Promise.race([AC.resume().catch(()=>{}),new Promise(r=>setTimeout(r,320))]).then(go)}else go()}
+ function lift(){unlock();if(pending){pending=false;drag=false;hint.style.opacity=0;startReveal()}}
+ function end(){unlock();if(done){lift();return}if(!drag)return;drag=false;tick();if(tp>.5)auto();else{tp=0;lastFeel=0;lastGrain=0;SFX.cancel();kick();setTimeout(()=>{if(!done&&tp===0){hint.style.opacity=1;finger.style.display='';strip.classList.add('pulse')}},500)}}
+ function auto(){const s=tp,t0=performance.now();(function f(n){const k=Math.min(1,(n-t0)/380);tp=s+(1-s)*(1-(1-k)**2);kick();if(k<1&&!done)requestAnimationFrame(f)})(t0)}
+ strip.addEventListener('pointerdown',start);strip.addEventListener('pointermove',move);strip.addEventListener('pointerup',end);strip.addEventListener('pointercancel',end);
+ strip.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();ac();hint.style.opacity=0;finger.style.display='none';envEl.style.animation='none';auto()}});
+ function finish(){
+  if(done)return;done=true;cancelAnimationFrame(raf);
+  feel([18,40,28,40,60]);SFX.pop();
+  const r=strip.getBoundingClientRect();
+  piece.animate([{transform:piece.style.transform,opacity:1},{transform:'translate(-60px,-190px) rotate(70deg)',opacity:0}],{duration:RM?1:750,easing:'cubic-bezier(.3,.6,.4,1)',fill:'forwards'});
+  strip.style.visibility='hidden';tip.style.opacity=0;
+  leak.animate([{opacity:1},{opacity:0}],{duration:800,fill:'forwards'});
+  for(let i=0;i<6;i++)sparks(r.left+r.width*(.15+.75*i/5),r.top+r.height/2,8,Math.PI*.7,-Math.PI/2,7);
+  flares(r.left+r.width/2,r.top,6,120);glitter(r.left+r.width/2,r.top,14,160);
+  $('#rays').classList.add('on');$('#mood').style.opacity=1;boost=1.5;
+  glow.animate([{opacity:.9,transform:'scale(1)'},{opacity:1,transform:'scale(1.3)'}],{duration:900,easing:'ease-out',fill:'forwards'});
+  if(drag){pending=true;hint.textContent=LL.lift;hint.style.opacity=1;['pointerup','touchend','pointercancel'].forEach(ev=>document.addEventListener(ev,lift,{once:true,passive:true}))}else{drag=false;startReveal()}
+ }
+}
+
+async function reveal(d){
+ const envEl=$('#env'),card=$('#card'),stage=$('#stage'),inner=$('.inner',card);
+ const dur=m=>RM?1:m;
+ await wait(450);
+ card.classList.add('glowing');SFX.riser(1.3);feel(12);app.classList.add('opening');
+ const trail=RM?0:setInterval(()=>{const r=card.getBoundingClientRect();sparks(r.left+Math.random()*r.width,r.top+2,2,Math.PI*.6,-Math.PI/2,3);if(Math.random()<.35)flares(r.left+Math.random()*r.width,r.top,1,30);if(Math.random()<.5)glitter(r.left+Math.random()*r.width,r.top,1,40)},40);
+ const ticker=canVib?0:setInterval(tick,140);
+ await card.animate([{transform:'translateY(0)'},{transform:'translateY(-96%)'}],{duration:dur(1300),easing:'cubic-bezier(.5,0,.25,1)',fill:'forwards'}).finished;
+ clearInterval(trail);clearInterval(ticker);
+ feel([30,30,50]);SFX.bloom();
+ const r=card.getBoundingClientRect();
+ flares(r.left+r.width/2,r.top+r.height/2,12,200);
+ const fly=document.createElement('div');fly.className='fly glowing';
+ Object.assign(fly.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+ fly.appendChild(inner);document.body.appendChild(fly);card.remove();
+ /* congelar el sobre en su sitio y recolocar la página para el resultado */
+ const er=envEl.getBoundingClientRect();
+ Object.assign(envEl.style,{position:'fixed',left:er.left+'px',top:er.top+'px',width:er.width+'px',bottom:'auto',translate:'none',animation:'none',transition:'none',scale:'1',zIndex:19});
+ document.body.appendChild(envEl);
+ const Wf=Math.min(stage.clientWidth,500);
+ stage.style.height=(Wf*51/89+56)+'px';$('#hint').style.display='none';
+ app.classList.add('opened');$('#res').classList.add('show');
+ requestAnimationFrame(()=>app.classList.remove('opening'));
+ envEl.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(80px)',opacity:0}],{duration:dur(700),easing:'ease-in',fill:'forwards'});
+ const s=stage.getBoundingClientRect(),W=Wf,H=W*51/89;
+ const tx=s.left+(s.width-W)/2,ty=s.top+(s.height-H)/2,sc=W/r.width;
+ fly.style.transformOrigin='0 0';
+ const mv=fly.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${tx-r.left}px,${ty-r.top}px) scale(${sc})`}],{duration:dur(1700),easing:'cubic-bezier(.3,.7,.2,1)',fill:'forwards'});
+ const sp=inner.animate([{transform:'rotateY(0) rotateX(0)'},{transform:'rotateY(360deg) rotateX(10deg)',offset:.5},{transform:'rotateY(720deg) rotateX(0)'}],{duration:dur(1900),easing:'cubic-bezier(.25,.6,.25,1)',fill:'forwards'});
+ if(!canVib&&!RM)[200,500,800,1100].forEach(t=>setTimeout(tick,t));
+ setTimeout(()=>{const cxp=tx+W/2,cyp=ty+H/2;flares(cxp,cyp,18,260);glitter(cxp,cyp,60,280);sparks(cxp,cyp,36,6.28,0,9);SFX.flourish();feel([25,30,25]);boost=1.8;$('#halo').classList.add('on')},dur(1350));
+ await Promise.all([mv.finished,sp.finished]);
+ feel(20);SFX.settle();
+ envEl.remove();
+ const slot=document.createElement('div');slot.className='card live';slot.id='card';
+ Object.assign(slot.style,{left:'50%',top:'50%',width:W+'px',translate:'-50% -50%',cursor:'grab',touchAction:'none',zIndex:3});
+ inner.getAnimations().forEach(a=>a.cancel());
+ slot.appendChild(inner);stage.appendChild(slot);fly.remove();
+ setTimeout(()=>{$('#rays').classList.remove('on');$('#mood').style.opacity=.16},900);
+ $('#res').classList.add('on');
+ slot.setAttribute('aria-label',(T[d.l]||T.es).tap);interact(slot,inner);
+ SFX.lullaby(()=>{if(!slot.isConnected)return;const b=slot.getBoundingClientRect(),e=Math.random()*4|0;flares(e<2?b.left+Math.random()*b.width:b.left+(e===2?0:b.width),e<2?b.top+(e?b.height:0):b.top+Math.random()*b.height,1,10)});
+ clearInterval(glintT);if(!RM)glintT=setInterval(()=>{if(!slot.isConnected)return clearInterval(glintT);const b=slot.getBoundingClientRect(),e=Math.random()*4|0;const x=e<2?b.left+Math.random()*b.width:b.left+(e===2?0:b.width),y=e<2?b.top+(e?b.height:0):b.top+Math.random()*b.height;flares(x,y,1,8);0},520);
+}
+
+function interact(slot,inner){
+ /* física de muelle: la tarjeta se hunde bajo el dedo, rebota al soltar y gira con un deslizamiento */
+ let base=0,b=0,bv=0,rx=0,ry=0,vx=0,vy=0,trx=0,tryy=0,lift=0,down=null,moved=false,hist=[],t0=performance.now(),mx=50,my=50;
+ const faces=[...slot.querySelectorAll('.face')];
+ function aim(e){const r=slot.getBoundingClientRect();const px=Math.max(-.65,Math.min(.65,(e.clientX-r.left)/r.width-.5)),py=Math.max(-.65,Math.min(.65,(e.clientY-r.top)/r.height-.5));tryy=px*36;trx=-py*30;mx=50+px*100;my=50+py*100}
+ function frame(t){
+  const k=(t-t0)/1000,idle=!down;
+  const sx=idle?Math.sin(k*.9)*3.5:0,sy=idle?Math.cos(k*.7)*5:0;
+  vx+=((trx+sx)-rx)*.14;vx*=.74;rx+=vx;vy+=((tryy+sy)-ry)*.14;vy*=.74;ry+=vy;
+  bv+=(base-b)*.07;bv*=.8;b+=bv;
+  lift+=((down?1:0)-lift)*.2;
+  const bump=Math.min(1,Math.abs(base-b)/90)*.06;
+  inner.style.transform=`rotateX(${rx.toFixed(2)}deg) rotateY(${(b+ry).toFixed(2)}deg) scale(${(1+lift*.035+bump).toFixed(4)})`;
+  if(idle){mx+=((50+ry*2.2)-mx)*.1;my+=((50-rx*2.4)-my)*.1}
+  slot.style.setProperty('--shx',(-ry*.7).toFixed(1));slot.style.setProperty('--shy',(rx*.6+lift*8).toFixed(1));
+  const cl=v=>Math.max(0,Math.min(1,v)),tv=cl((Math.abs(ry)+Math.abs(rx)*.9-9)/11);
+  for(const f of faces){f.style.setProperty('--tv',tv.toFixed(3));f.style.setProperty('--hx',(ry*4+rx*2).toFixed(1));f.style.setProperty('--mx',mx+'%');f.style.setProperty('--my',my+'%');f.style.setProperty('--sx',(50+ry*3)+'%');f.style.setProperty('--sy',(50+rx*3)+'%');f.style.setProperty('--gx',(ry*2)+'px');f.style.setProperty('--gy',(rx*2)+'px');f.style.setProperty('--ang',(115+ry)+'deg')}
+  cardLoop=requestAnimationFrame(frame)}
+ cardLoop=requestAnimationFrame(frame);
+ const flip=(dir=1)=>{base+=180*dir;bv+=dir*2;feel(12);SFX.flip();setTimeout(()=>{const r=slot.getBoundingClientRect();flares(r.left+r.width/2,r.top+r.height/2,6,150);glitter(r.left+r.width/2,r.top+r.height/2,14,160)},380)};
+ slot.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,t:performance.now()};moved=false;hist=[[e.clientX,performance.now()]];tick();aim(e);try{slot.setPointerCapture(e.pointerId)}catch(_){}});
+ slot.addEventListener('pointermove',e=>{
+  if(!down){if(e.pointerType==='mouse')aim(e);return}
+  if(Math.hypot(e.clientX-down.x,e.clientY-down.y)>10)moved=true;
+  hist.push([e.clientX,performance.now()]);if(hist.length>6)hist.shift();aim(e)});
+ const up=e=>{if(!down)return;const dx=(e?e.clientX:down.x)-down.x,dt=performance.now()-down.t;
+  const h0=hist[0],h1=hist[hist.length-1],vel=h1&&h0&&h1[1]>h0[1]?(h1[0]-h0[0])/(h1[1]-h0[1]):0;
+  down=null;trx=tryy=0;
+  if(!moved&&dt<350)flip(1);
+  else if(Math.abs(vel)>.45&&Math.abs(dx)>40)flip(vel>0?1:-1)};
+ slot.addEventListener('pointerup',up);slot.addEventListener('pointercancel',()=>{down=null;trx=tryy=0});
+ slot.addEventListener('pointerleave',()=>{if(!down){trx=tryy=0}});
+ slot.tabIndex=0;slot.setAttribute('role','button');slot.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip(1)}else if(e.key==='ArrowLeft')flip(-1);else if(e.key==='ArrowRight')flip(1)});
+ setTimeout(()=>flip(1),RM?0:1100);
+}
+
+/* ---------- registro de tarjetas (solo el estudio) — base de datos del propio artefacto en Claude ----------
+   cards/<nº de serie>. Solo el propietario y los editores leen y escriben (regla "admin").
+   El cliente nunca lo necesita: su enlace lleva los datos de la tarjeta y un sello. */
+let DBP=null,USP=null,regUnsub=null,staffUnsub=null;
+const hasClaude=()=>!!(window.claude&&typeof window.claude.use==='function');
+const getDB=()=>DBP||(DBP=hasClaude()?Promise.resolve(window.claude.use('db')).catch(()=>null):Promise.resolve(null));
+const getUser=()=>USP||(USP=hasClaude()?Promise.resolve(window.claude.use('user')).catch(()=>null):Promise.resolve(null));
+async function isStaff(){const u=await getUser();if(!u)return null;try{const v=await u.canEdit();return v==null?null:!!v}catch(e){return null}}
+const mk=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+const btn=(cls,txt,fn)=>{const b=mk('button',cls,txt);b.type='button';if(fn)b.onclick=fn;return b};
+const amtNum=a=>{const m=String(a||'').replace(/\s/g,'').replace(/\.(?=\d{3}\b)/g,'').match(/\d+(?:[.,]\d{1,2})?/);return m?parseFloat(m[0].replace(',','.')):0};
+const eur=n=>(+n||0).toLocaleString('es-ES',{style:'currency',currency:'EUR',minimumFractionDigits:(+n||0)%1?2:0,maximumFractionDigits:2});
+const fdate=s=>{if(!s)return '';const d=new Date(s.length===10?s+'T12:00':s);return isNaN(d)?'':d.toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'})};
+const fdt=s=>{const d=new Date(s);return isNaN(d)?'':d.toLocaleString('es-ES',{day:'numeric',month:'short',year:'2-digit',hour:'2-digit',minute:'2-digit'})};
+const errMsg=e=>({invalid_argument:'No tienes permiso para guardar. Abre la página en Claude con la cuenta del estudio.',quota_exceeded:'El registro está lleno. Anula o borra tarjetas de prueba.',resource_exhausted:'Demasiadas operaciones seguidas. Espera unos segundos.',revoked:'Se ha perdido el acceso al registro. Vuelve a abrir la página.'}[e&&e.code]||'No se ha podido conectar con el registro. Inténtalo de nuevo.');
+const SHARE={es:'Tienes un regalo de Mallorca Tattoo Fineline. Ábrelo aquí:',en:'You have a gift from Mallorca Tattoo Fineline. Open it here:',de:'Du hast ein Geschenk von Mallorca Tattoo Fineline. Öffne es hier:'};
+const PAY={efectivo:'Efectivo',tarjeta:'Tarjeta',bizum:'Bizum',transferencia:'Transferencia',otro:'Otro'};
+const busy=new Set();
+async function once(id,fn){if(busy.has(id))return null;busy.add(id);try{return await fn()}finally{busy.delete(id)}}
+
+/* ---------- números de serie ----------
+   Como los sistemas profesionales: aleatorios (nunca correlativos), con generador criptográfico,
+   alfabeto sin caracteres confusos (Base32 de Crockford: sin I, L, O, U) y un carácter de control
+   (Luhn mod 32) que detecta erratas al teclearlo. Formato MTF-XXXX-XXXX: 7 caracteres al azar
+   (más de 34.000 millones de combinaciones) + 1 de control. */
+const ALPH='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+const luhn=(s,f0)=>{let f=f0,sum=0;for(let i=s.length-1;i>=0;i--){let a=f*ALPH.indexOf(s[i]);f=f===2?1:2;sum+=Math.floor(a/32)+a%32}return sum};
+const checkChar=s=>ALPH[(32-luhn(s,2)%32)%32];
+function newSerial(){const r=crypto.getRandomValues(new Uint8Array(7)),b=Array.from(r,x=>ALPH[x&31]).join('');const s=b+checkChar(b);return 'MTF-'+s.slice(0,4)+'-'+s.slice(4)}
+const codeId=c=>String(c||'').trim().toUpperCase().replace(/\s+/g,'-').replace(/[^A-Z0-9_\-.~:@+]/g,'').replace(/^\.+$/,'').slice(0,40);
+function readSerial(input){
+ const raw=codeId(input),c=raw.replace(/[^A-Z0-9]/g,'').replace(/O/g,'0').replace(/[IL]/g,'1').replace(/U/g,'V');
+ const m=/^(?:MTF)?([0-9A-Z]{8})$/.exec(c);
+ if(!m)return{raw,code:raw,form:false,ok:false};
+ const body=m[1],code='MTF-'+body.slice(0,4)+'-'+body.slice(4);
+ return{raw,code,form:true,ok:[...body].every(ch=>ALPH.includes(ch))&&luhn(body,1)%32===0};
+}
+
+/* ---------- caducidad ---------- */
+const isoDay=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>isoDay(new Date());
+function addMonths(n){const d=new Date(),day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+n);d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));return isoDay(d)}
+function validityText(e,l){if(!e)return '';const d=new Date(e+'T12:00');
+ if(l==='de')return 'Gültig bis '+d.toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'});
+ if(l==='en')return 'Valid until '+d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+ return 'Válida hasta el '+d.toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'})}
+
+/* ---------- estado de una tarjeta ---------- */
+const used=o=>(o.uses||[]).reduce((s,u)=>s+(+u.amt||0),0);
+const bal=o=>(+o.amt||0)>0?Math.max(0,Math.round(((+o.amt)-used(o))*100)/100):(o.redeemed?0:null);
+const expired=o=>!!o.e&&o.e<today();
+function stateOf(o){
+ const b=bal(o);
+ if(o.void)return['Anulada','void'];
+ if(o.redeemed||b===0)return['Usada','done'];
+ if(expired(o))return['Caducada','exp'];
+ if(!o.paid)return['Sin cobrar','warn'];
+ if((o.uses||[]).length&&b!=null)return['Saldo '+eur(b),'ok'];
+ return['Cobrada · sin usar','ok'];
+}
+const logAdd=(o,ev,now)=>(o.log||[]).concat([{at:now,ev}]).slice(-60);
+
+/* crea la tarjeta (nunca pisa otra) o actualiza sus datos sin tocar cobro ni usos */
+async function regSave(st,{pay='',kind='digital',buyer='',note='',edit=false}={}){
+ const db=await getDB();if(!db)return{state:'nodb'};
+ const id=codeId(st.c);if(!id)return{state:'error',msg:'Falta el número de serie.'};
+ const r=await once('cards/'+id,async()=>{
+  const ref=db.doc('cards/'+id),now=new Date().toISOString(),k=cardKey(Object.assign({},st,{c:id}));
+  const body=Object.assign({},k,{e:st.e||'',amt:amtNum(k.a),kind,buyer,note,link:BASE+'#'+cardHash(k),updatedAt:now});
+  try{
+   const s=await ref.get();
+   if(s.exists){if(!edit)return{state:'taken'};const o=s.data()||{};
+    const ch=['t','f','a','m','l','e','kind','buyer','note'].filter(x=>String(o[x]||'')!==String(body[x]||''));
+    if(!ch.length)return{state:'same'};
+    body.log=logAdd(o,'Datos editados',now);await ref.update(body);return{state:'updated'}}
+   if(edit)return{state:'gone'};
+   let log=[{at:now,ev:'Creada'}];if(pay)log.push({at:now,ev:'Cobrada · '+(PAY[pay]||pay)});
+   await ref.set(Object.assign(body,{sv:2,createdAt:now,paid:!!pay,paidAt:pay?now:null,pay,uses:[],redeemed:false,redeemedAt:null,void:false,voidAt:null,log}));
+   return{state:'new'}
+  }catch(e){return{state:'error',msg:errMsg(e)}}
+ });
+ return r||{state:'busy'};
+}
+/* acciones sobre una tarjeta: se lee el estado actual justo antes de escribir */
+async function regAct(id,act,arg={}){
+ const db=await getDB();if(!db)return errMsg(null);
+ const r=await once('cards/'+id,async()=>{
+  const ref=db.doc('cards/'+id),now=new Date().toISOString();
+  try{
+   const s=await ref.get();if(!s.exists)return 'Esta tarjeta ya no está en el registro.';
+   const o=s.data()||{},up={updatedAt:now};let ev='';
+   if(act==='pay'){if(o.paid)return '';Object.assign(up,{paid:true,paidAt:now,pay:arg.pay||''});ev='Cobrada · '+(PAY[arg.pay]||'sin indicar forma')}
+   else if(act==='unpay'){if((o.uses||[]).length)return 'Tiene usos registrados: deshazlos antes de quitar el cobro.';Object.assign(up,{paid:false,paidAt:null,pay:''});ev='Cobro deshecho'}
+   else if(act==='use'){
+    if(o.void)return 'La tarjeta está anulada.';const b=bal(o);
+    if(b===0)return 'La tarjeta ya está usada del todo.';
+    let a=b==null?0:Math.round((+arg.amt||0)*100)/100;
+    if(b!=null&&(!(a>0)||a>b+0.001))return 'El importe debe estar entre 0 y '+eur(b)+'.';
+    const uses=(o.uses||[]).concat([{amt:a,at:now,note:String(arg.note||'').slice(0,120)}]);
+    const done=b==null||used({uses})>=(+o.amt)-0.001;
+    Object.assign(up,{uses,redeemed:done,redeemedAt:done?now:null});ev=b==null?'Canjeada':'Uso de '+eur(a)+(arg.note?' · '+String(arg.note).slice(0,60):'')+(done?' (agotada)':'')}
+   else if(act==='undo'){const uses=(o.uses||[]).slice(0,-1);if(!(o.uses||[]).length)return '';const last=o.uses[o.uses.length-1];Object.assign(up,{uses,redeemed:false,redeemedAt:null});ev='Uso deshecho ('+eur(last.amt)+')'}
+   else if(act==='void'){Object.assign(up,{void:true,voidAt:now});ev='Anulada'+(arg.why?' · '+String(arg.why).slice(0,80):'')}
+   else if(act==='unvoid'){Object.assign(up,{void:false,voidAt:null});ev='Reactivada'}
+   else if(act==='note'){up.note=String(arg.note||'').slice(0,500);up.buyer=String(arg.buyer||'').slice(0,80);ev='Notas editadas'}
+   else if(act==='delete'){if(o.paid||(o.uses||[]).length)return 'Solo se pueden borrar tarjetas sin cobrar y sin usos. Para las demás, usa «Anular».';await ref.delete();return ''}
+   up.log=logAdd(o,ev,now);await ref.update(up);return '';
+  }catch(e){return errMsg(e)}
+ });
+ return r==null?'Espera un momento, se está guardando.':r;
+}
+
+/* ---------- controles de una tarjeta (registro y barra del estudio) ---------- */
+function cardControls(o,say){
+ const box=mk('div','ctl'),[,cls]=stateOf(o),b=bal(o);
+ const run=async(el,act,arg)=>{el.disabled=true;const m=await regAct(o.id,act,arg);el.disabled=false;if(m)say(m,1)};
+ if(o.void){box.append(btn('tg','Reactivar tarjeta',e=>run(e.target,'unvoid')));return box}
+ // cobro
+ const p=mk('div','ctl-row');
+ if(o.paid){p.append(mk('span','ok-t','✓ Cobrada'+(o.pay?' · '+(PAY[o.pay]||o.pay):'')+(o.paidAt?' · '+fdate(o.paidAt):'')));if(!(o.uses||[]).length)p.append(btn('lk','Deshacer',e=>run(e.target,'unpay')))}
+ else{const sel=mk('select','pay');sel.setAttribute('aria-label','Forma de pago');sel.append(new Option('Forma de pago…',''),...Object.entries(PAY).map(([k,v])=>new Option(v,k)));
+  p.append(sel,btn('tg solid-g','Marcar cobrada',e=>run(e.target,'pay',{pay:sel.value})))}
+ box.append(p);
+ // uso
+ if(b!==0){const u=mk('div','ctl-row');
+  if(b==null)u.append(btn('tg','Marcar canjeada',e=>{if(e.target.dataset.arm){run(e.target,'use',{})}else{e.target.dataset.arm=1;e.target.textContent='Confirmar canje';setTimeout(()=>{if(e.target.isConnected){delete e.target.dataset.arm;e.target.textContent='Marcar canjeada'}},4000)}}));
+  else{const inp=mk('input','amt');inp.type='text';inp.inputMode='decimal';inp.value=String(b).replace('.',',');inp.setAttribute('aria-label','Importe a usar');
+   const nt=mk('input','unote');nt.placeholder='Nota (opcional)';nt.maxLength=120;
+   u.append(mk('span','ctl-l','Usar'),inp,mk('span','ctl-l','€'),nt,btn('tg solid-g','Registrar uso',e=>{const a=amtNum(inp.value);if(!(a>0))return say('Escribe el importe que se usa.',1);if(!e.target.dataset.arm){e.target.dataset.arm=1;e.target.textContent='Confirmar '+eur(a);setTimeout(()=>{if(e.target.isConnected){delete e.target.dataset.arm;e.target.textContent='Registrar uso'}},4000);return}run(e.target,'use',{amt:a,note:nt.value.trim()})}));}
+  if(!o.paid)u.append(mk('p','hint-w','Aún no consta como cobrada.'));
+  if(expired(o))u.append(mk('p','hint-w','Caducó el '+fdate(o.e)+'. Puedes aceptarla igualmente si quieres.'));
+  box.append(u)}
+ if((o.uses||[]).length){const last=o.uses[o.uses.length-1];box.append(btn('lk','Deshacer el último uso ('+eur(last.amt)+')',e=>run(e.target,'undo')))}
+ return box;
+}
+
+/* ---------- vista #panel ---------- */
+function panel(){
+ document.documentElement.lang='es';app.className='';
+ app.innerHTML=`
+  <div class="head"><p class="brand">MALLORCA TATTOO FINELINE</p><h1>Registro de tarjetas</h1></div>
+  <div class="maker reg" id="reg">
+   <div class="rhead"><h2>Tarjetas</h2><div class="rbtns"><button type="button" id="csv">Exportar</button><a class="btn solid" href="#crear">+ Nueva</a></div></div>
+   <p class="rstate" id="rs" role="status">Conectando con el registro…</p>
+   <div class="tiles" id="tiles" hidden></div>
+   <div id="rbody" hidden>
+    <label for="vf">Comprobar un número de serie</label>
+    <form class="codebox" id="vform"><input id="vf" placeholder="MTF-XXXX-XXXX" autocapitalize="characters" spellcheck="false" autocomplete="off"><button type="submit" aria-label="Comprobar">✓</button></form>
+    <div class="vres" id="vr" role="status"></div>
+    <div class="chips" role="group" aria-label="Filtro">${[['all','Todas'],['unpaid','Sin cobrar'],['open','Con saldo'],['used','Usadas'],['exp','Caducadas'],['void','Anuladas']].map(([k,t],i)=>`<button type="button" data-f="${k}" aria-pressed="${!i}">${t}</button>`).join('')}</div>
+    <input id="q" type="search" placeholder="Buscar por nombre, nº o comprador" autocomplete="off">
+    <div class="rows" id="rows"></div>
+   </div>
+  </div>`;
+ const rs=$('#rs');let rows=[],filter='all',q='',loaded=false,open=new Set();
+ const say=(t,bad)=>{rs.textContent=t;rs.className='rstate'+(bad?' bad':'');if(t&&rows.length)setTimeout(()=>{if(rs.textContent===t)say('')},5000)};
+ (async()=>{
+  const [db,staff]=await Promise.all([getDB(),isStaff()]);
+  if(!$('#reg'))return;
+  if(!db||staff!==true){rs.textContent=!db?'El registro solo se puede ver abriendo esta página en Claude con la cuenta del estudio.':'El registro solo lo puede ver el estudio.';rs.className='rstate bad';$('#csv').hidden=true;$('.rbtns .solid').hidden=true;return}
+  const timer=setTimeout(()=>{if(!loaded)say('El registro tarda en responder. Revisa la conexión; se actualizará solo.',1)},10000);
+  try{
+   regUnsub=db.collection('cards').orderBy('createdAt','desc').onSnapshot(s=>{
+    rows=s.docs.map(d=>Object.assign({},d.data(),{id:d.id}));
+    if(!s.metadata.fromCache){loaded=true;clearTimeout(timer)}
+    if(!rows.length){rs.textContent='Aún no hay tarjetas. Crea la primera con «+ Nueva».';rs.className='rstate'}else if(rs.textContent.startsWith('Conectando')||rs.textContent.startsWith('Aún'))say('');
+    $('#rbody').hidden=!rows.length;draw()},
+    e=>{clearTimeout(timer);say(errMsg(e),1)});
+  }catch(e){clearTimeout(timer);say(errMsg(e),1)}
+ })();
+ const match=o=>{const [,c]=stateOf(o),b=bal(o);return filter==='all'?true:filter==='unpaid'?(!o.paid&&!o.void):filter==='open'?(o.paid&&!o.void&&b!==0&&!expired(o)):filter==='used'?c==='done':filter==='exp'?c==='exp':c==='void'};
+ function tiles(){
+  const t=$('#tiles');t.hidden=!rows.length;t.textContent='';
+  const live=rows.filter(o=>!o.void),sum=(a,f)=>a.reduce((s,o)=>s+(f(o)||0),0),n=(k,w)=>k+' '+w+(k===1?'':'s');
+  const paid=live.filter(o=>o.paid),unpaid=live.filter(o=>!o.paid),openL=paid.filter(o=>bal(o)!==0&&!expired(o));
+  const soon=openL.filter(o=>o.e&&o.e<=isoDay(new Date(Date.now()+30*864e5)));
+  for(const [lab,val,sub] of [['Emitidas',String(live.length),rows.length-live.length?n(rows.length-live.length,'anulada'):''],['Cobrado',eur(sum(paid,o=>+o.amt)),n(paid.length,'tarjeta')],['Saldo pendiente',eur(sum(openL,o=>bal(o)??+o.amt)),n(openL.length,'tarjeta')+(soon.length?' · '+soon.length+' caduca'+(soon.length>1?'n':'')+' en 30 días':'')],['Sin cobrar',eur(sum(unpaid,o=>+o.amt)),n(unpaid.length,'tarjeta')],['Usado',eur(sum(live,used)),n(live.filter(o=>(o.uses||[]).length).length,'tarjeta')]]){
+   const b=mk('div','tile');b.append(mk('span','tl',lab),mk('b','tv',val));if(sub)b.append(mk('span','ts',sub));t.append(b)}
+ }
+ function draw(){
+  tiles();const box=$('#rows');box.textContent='';
+  const qq=q.toLowerCase().replace(/\s+/g,' ');
+  const list=rows.filter(o=>match(o)&&(!qq||[o.t,o.f,o.c,o.id,o.a,o.buyer,o.note].join(' ').toLowerCase().includes(qq)));
+  if(!list.length){box.append(mk('p','empty','No hay tarjetas con este filtro.'));return}
+  for(const o of list)box.append(row(o));
+ }
+ function row(o){
+  const r=mk('article','rc'),[st,cls]=stateOf(o),b=bal(o);
+  const head=mk('button','rc-head');head.type='button';head.setAttribute('aria-expanded',open.has(o.id));
+  const top=mk('div','rc-top'),who=mk('div','rc-who');
+  who.append(mk('b',null,o.t||'Sin nombre'));if(o.f)who.append(mk('span',null,' · de '+o.f));
+  const am=mk('div','rc-amt',o.a||'—');if(b!=null&&b!==(+o.amt)&&!o.void)am.append(mk('small',null,'quedan '+eur(b)));
+  top.append(who,am);
+  const meta=mk('div','rc-meta');meta.append(mk('span','code',o.c||o.id),mk('span',null,fdate(o.createdAt)),mk('span',null,(o.kind==='fisica'?'Física':'Digital')+' · '+(o.l||'').toUpperCase()),mk('span','pill '+cls,st));
+  head.append(top,meta);r.append(head);
+  const det=mk('div','rc-det');det.hidden=!open.has(o.id);
+  head.onclick=()=>{det.hidden=!det.hidden;head.setAttribute('aria-expanded',!det.hidden);det.hidden?open.delete(o.id):open.add(o.id)};
+  det.append(cardControls(o,say));
+  const info=mk('dl','rc-info');const add=(k,v)=>{if(v){info.append(mk('dt',null,k),mk('dd',null,v))}};
+  add('Caducidad',o.e?fdate(o.e)+(expired(o)?' (caducada)':''):'Sin caducidad');add('Comprador',o.buyer);add('Nota',o.note);if(o.m)add('Mensaje',o.m);
+  det.append(info);
+  // notas internas
+  const ed=mk('details','rc-ed');ed.append(mk('summary',null,'Editar comprador y nota'));
+  const ib=mk('input');ib.placeholder='Comprador / contacto';ib.value=o.buyer||'';ib.maxLength=80;const it=mk('textarea');it.placeholder='Nota interna';it.value=o.note||'';it.maxLength=500;
+  ed.append(ib,it,btn('tg','Guardar notas',async e=>{e.target.disabled=true;const m=await regAct(o.id,'note',{buyer:ib.value.trim(),note:it.value.trim()});e.target.disabled=false;say(m||'✓ Notas guardadas',!!m)}));det.append(ed);
+  // historial
+  if((o.log||[]).length){const h=mk('details','rc-log');h.append(mk('summary',null,'Historial ('+o.log.length+')'));const ul=mk('ul');for(const x of o.log.slice().reverse())ul.append(mk('li',null,fdt(x.at)+' — '+x.ev));h.append(ul);det.append(h)}
+  // enlaces y gestión
+  const more=mk('div','rc-more'),k=cardKey(o),hh='#'+cardHash(k);
+  if(o.kind!=='fisica'){const op=mk('a','lk','Ver tarjeta');op.href=hh;
+   const cp=btn('lk','Copiar enlace',()=>copyText(BASE+hh,cp,'Copiar enlace'));
+   const ws=mk('a','lk','WhatsApp');ws.href='https://wa.me/?text='+encodeURIComponent((SHARE[k.l]||SHARE.en)+' '+BASE+hh);ws.target='_blank';ws.rel='noopener';more.append(op,cp,ws)}
+  if(!o.void){const vd=btn('lk del','Anular',async()=>{if(!vd.dataset.arm){vd.dataset.arm=1;vd.textContent='¿Anular? Pulsa otra vez';setTimeout(()=>{if(vd.isConnected){delete vd.dataset.arm;vd.textContent='Anular'}},4000);return}vd.disabled=true;const m=await regAct(o.id,'void');if(m){say(m,1);vd.disabled=false}});more.append(vd)}
+  if(!o.paid&&!(o.uses||[]).length){const del=btn('lk del','Borrar',async()=>{if(!del.dataset.arm){del.dataset.arm=1;del.textContent='¿Borrar? Pulsa otra vez';setTimeout(()=>{if(del.isConnected){delete del.dataset.arm;del.textContent='Borrar'}},4000);return}del.disabled=true;const m=await regAct(o.id,'delete');if(m){say(m,1);del.disabled=false}});more.append(del)}
+  det.append(more);r.append(det);
+  return r;
+ }
+ $$('.chips button').forEach(b=>b.onclick=()=>{filter=b.dataset.f;$$('.chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+ $('#q').oninput=e=>{q=e.target.value.trim();draw()};
+ $('#csv').onclick=()=>exportCSV(rows,$('#csv'));
+ $('#vform').onsubmit=async e=>{e.preventDefault();const vr=$('#vr');vr.textContent='';vr.className='vres';const s=readSerial($('#vf').value);if(!s.raw)return;
+  let o=rows.find(x=>x.id===s.raw)||rows.find(x=>x.id===s.code);
+  if(!o&&!loaded){const db=await getDB();for(const id of new Set([s.raw,s.code]))try{const d=db&&await db.doc('cards/'+id).get();if(d&&d.exists){o=Object.assign({},d.data(),{id});break}}catch(_){}}
+  if(!o){vr.className='vres bad';vr.append(mk('b',null,s.form&&!s.ok?'✗ Número mal escrito':'✗ No consta en el registro'),mk('span',null,s.form&&!s.ok?'El carácter de control no cuadra: revisa que esté bien copiado ('+s.code+').':'Ninguna tarjeta emitida tiene el número '+(s.form?s.code:s.raw)+'.'));return}
+  const [st,cls]=stateOf(o),b=bal(o);vr.className='vres '+cls;
+  vr.append(mk('b',null,(cls==='void'?'⚠ Tarjeta anulada':'✓ Tarjeta original')+' · '+st),mk('span',null,[o.t&&'Para '+o.t,o.f&&'de '+o.f,o.a,b!=null&&b!==(+o.amt)?'quedan '+eur(b):''].filter(Boolean).join(' · ')),mk('span',null,'Emitida el '+fdate(o.createdAt)+(o.e?' · caduca el '+fdate(o.e):'')));
+  open.add(o.id);if(filter!=='all'){filter='all';$$('.chips button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f==='all'))}q='';$('#q').value='';draw();
+  const el=[...$$('.rc')].find(x=>x.querySelector('.code')?.textContent===(o.c||o.id));if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'center'}),80)};
+}
+async function exportCSV(rows,b){
+ const cols=['Nº de serie','Tipo','Para','De','Importe','Importe (€)','Cobrada','Forma de pago','Fecha de cobro','Usado (€)','Saldo (€)','Estado','Caducidad','Creada','Comprador','Nota'];
+ const q=v=>{const s=String(v??'');return /[;"\n\r]/.test(s)||/^[=+\-@]/.test(s)?'"'+s.replace(/^([=+\-@])/,"'$1").replace(/"/g,'""')+'"':s};
+ const num=n=>n==null?'':String(n).replace('.',',');
+ const lines=[cols.join(';')].concat(rows.map(o=>[o.c||o.id,o.kind==='fisica'?'Física':'Digital',o.t,o.f,o.a,num(+o.amt||0),o.paid?'Sí':'No',PAY[o.pay]||'',o.paidAt?isoDay(new Date(o.paidAt)):'',num(used(o)),num(bal(o)),stateOf(o)[0],o.e||'',o.createdAt?isoDay(new Date(o.createdAt)):'',o.buyer,o.note].map(q).join(';')));
+ const csv='\ufeff'+lines.join('\r\n'),name='tarjetas-regalo-MTF-'+today()+'.csv';
+ let dl=null;try{dl=hasClaude()?await window.claude.use('downloads'):null}catch(e){}
+ if(dl){try{await dl.save({filename:name,data:csv});b.textContent='✓ Descargado';setTimeout(()=>b.textContent='Exportar',1800);return}catch(e){if(e&&(e.code==='declined'||e.code==='rate_limited'))return}}
+ copyText(csv,b,'Exportar','CSV copiado');
+}
+async function copyText(t,btn,label,done='¡Copiado!'){try{await navigator.clipboard.writeText(t);btn.textContent=done}catch(e){const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0';document.body.append(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();btn.textContent=ok?done:'No se pudo copiar'}setTimeout(()=>btn.textContent=label,1800)}
+
+/* ---------- barra del estudio en la tarjeta (solo la ve el propietario/editores) ---------- */
+async function staffBar(d){
+ if(d.demo||!d.c)return;
+ const host=$('.top');if(!host)return;
+ const [db,staff]=await Promise.all([getDB(),isStaff()]);
+ if(!db||staff!==true||!host.isConnected)return;
+ const id=codeId(d.c),chip=btn('staff','Registro…'),sheet=mk('div','ssheet');
+ chip.setAttribute('aria-expanded','false');sheet.hidden=true;
+ host.prepend(chip);host.append(sheet);
+ chip.onclick=()=>{sheet.hidden=!sheet.hidden;chip.setAttribute('aria-expanded',!sheet.hidden)};
+ let doc=null;
+ const say=(m,bad)=>{const p=sheet.querySelector('.sh-msg');if(p){p.textContent=m;p.className='sh-msg'+(bad?' bad':'')}};
+ function render(){
+  sheet.textContent='';sheet.append(mk('p','sh-k','Solo visible para el estudio'));
+  if(!doc){
+   chip.textContent=d.bad?'⚠ Enlace manipulado':'⚠ No registrada';chip.className='staff '+(d.bad?'bad':'warn');
+   if(d.bad)sheet.append(mk('b',null,'Enlace manipulado'),mk('p','bad','El sello no es válido y el número '+id+' no está en el registro. No es una tarjeta emitida por el estudio.'));
+   else if(d.legacy){
+    sheet.append(mk('b',null,'Esta tarjeta no está en el registro'),mk('p',null,'Número '+id+'. Es un enlace antiguo: si la emitiste tú, regístrala ahora y te daremos un enlace nuevo con sello.'));
+    const sel=mk('select','pay');sel.append(new Option('Sin cobrar',''),...Object.entries(PAY).map(([k,v])=>new Option('Cobrada · '+v,k)));
+    sheet.append(sel,btn('solid','Añadir al registro',async e=>{e.target.disabled=true;const r=await regSave(Object.assign(cardKey(d),{c:id}),{pay:sel.value});if(r.state!=='new'){say(r.msg||'No se ha podido añadir: el número ya existe.',1);e.target.disabled=false}}));
+   }else sheet.append(mk('b',null,'Esta tarjeta no está en el registro'),mk('p','bad','Número '+id+'. Nadie la ha registrado: puede ser una copia. Compruébalo antes de aceptarla.'));
+  }else{
+   const diff=['t','f','a'].filter(k=>String(doc[k]||'').trim()!==String(d[k]||'').trim()),[st,cls]=stateOf(doc),b=bal(doc);
+   chip.textContent=d.bad?'⚠ Enlace manipulado':diff.length?'⚠ No coincide':(cls==='ok'?'✓ ':'')+st;chip.className='staff '+(d.bad||diff.length?'bad':cls);
+   if(d.bad)sheet.append(mk('p','bad','El sello de este enlace no es válido: alguien ha cambiado los datos. El cliente ve un aviso en lugar de la tarjeta.'));
+   sheet.append(mk('b',null,'Nº '+id+' · '+st));
+   sheet.append(mk('p',null,[doc.t&&'Para '+doc.t,doc.f&&'de '+doc.f,doc.a,b!=null&&b!==(+doc.amt)?'quedan '+eur(b):''].filter(Boolean).join(' · ')+' · emitida el '+fdate(doc.createdAt)+(doc.e?' · caduca el '+fdate(doc.e):'')));
+   if(diff.length){const N={t:'Para',f:'De',a:'Importe'};sheet.append(mk('p','bad','Los datos de este enlace no coinciden con el registro: '+diff.map(k=>N[k]+' «'+(d[k]||'—')+'» en el enlace, «'+(doc[k]||'—')+'» en el registro').join('; ')+'. Vale lo que dice el registro.'))}
+   if(d.legacy&&!d.bad)sheet.append(mk('p',null,'Enlace antiguo sin sello. Puedes reenviar el nuevo desde el registro.'));
+   sheet.append(cardControls(Object.assign({},doc,{id}),say));
+  }
+  sheet.append(mk('p','sh-msg'));
+  const lk=mk('a','sh-lk','Abrir el registro →');lk.href='#panel';sheet.append(lk);
+ }
+ try{staffUnsub=db.doc('cards/'+id).onSnapshot(s=>{doc=s.exists?s.data():null;if(chip.isConnected)render()},()=>{chip.remove();sheet.remove()})}catch(e){chip.remove();sheet.remove()}
+}
+
+
+function maker(){
+ document.documentElement.lang='es';app.className='';
+ app.innerHTML=`<div class="head"><p class="brand">MALLORCA TATTOO FINELINE</p><h1>Crear tarjeta regalo</h1></div>
+  <div class="maker" id="mk"><p class="rstate" id="gate" role="status">Comprobando acceso…</p></div>`;
+ (async()=>{
+  const [db,staff]=await Promise.all([getDB(),isStaff()]);
+  if(!$('#mk'))return;
+  if(staff!==true){$('#gate').textContent=staff===false?'Solo el estudio puede crear tarjetas regalo.':'Para crear tarjetas, abre esta página en Claude con la cuenta del estudio.';$('#gate').className='rstate bad';return}
+  makerForm(db);
+ })();
+}
+function makerForm(db){
+ const DEF={t:'',f:'',a:'',m:'',l:'en',exp:'12',kind:'digital',pay:'',buyer:'',note:'',c:''};
+ let st=Object.assign({},DEF);
+ try{st=Object.assign(st,JSON.parse(localStorage.getItem('mtfGift2')||'{}'))}catch(e){}
+ if(!readSerial(st.c).ok)st.c=newSerial();
+ let saved=null,savedE=null,savedExp=null; // datos tal y como se guardaron (para saber si hay cambios)
+ const box=$('#mk');box.innerHTML=`
+  <form id="mf" autocomplete="off" novalidate>
+   <div class="rhead"><h2>Nueva tarjeta</h2><a class="btn" href="#panel">Registro →</a></div>
+   <div class="serial"><span>Nº de serie</span><b id="sn"></b><button type="button" id="nc" aria-label="Generar otro número">↻</button></div>
+   <h3>En la tarjeta</h3>
+   <div class="row"><div><label for="t">Para *</label><input id="t" maxlength="40" required></div><div><label for="f">De parte de</label><input id="f" maxlength="40"></div></div>
+   <label for="a">Importe *</label>
+   <div class="amtrow"><input id="a" maxlength="20" placeholder="150 €" inputmode="decimal" required><div class="presets">${[50,100,150,200,300].map(v=>`<button type="button" data-v="${v}">${v} €</button>`).join('')}</div></div>
+   <div class="row"><div><label for="l">Idioma</label><select id="l"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option></select></div>
+    <div><label for="exp">Caducidad</label><select id="exp"><option value="6">6 meses</option><option value="12">12 meses</option><option value="18">18 meses</option><option value="24">24 meses</option><option value="0">Sin caducidad</option></select></div></div>
+   <p class="vprev" id="vp"></p>
+   <label for="m">Mensaje (opcional)</label><textarea id="m" maxlength="280"></textarea>
+   <h3>Solo para el estudio <small>· no aparece en la tarjeta</small></h3>
+   <div class="row"><div><label for="kind">Tipo</label><select id="kind"><option value="digital">Digital (enlace)</option><option value="fisica">Física (impresa)</option></select></div>
+    <div><label for="pay">Cobro</label><select id="pay"><option value="">Sin cobrar todavía</option>${Object.entries(PAY).map(([k,v])=>`<option value="${k}">Cobrada · ${v}</option>`).join('')}</select></div></div>
+   <div class="row"><div><label for="buyer">Comprador / contacto</label><input id="buyer" maxlength="80"></div><div><label for="note">Nota interna</label><input id="note" maxlength="500"></div></div>
+   <div class="acts"><button type="submit" class="solid" id="sv">Guardar en el registro</button><button type="button" id="nw">Nueva tarjeta</button></div>
+   <p class="rgs" id="rg" role="status"></p>
+   <div class="send" id="send" hidden>
+    <div class="out" id="out"></div>
+    <div class="acts"><button type="button" class="solid" id="cp">Copiar enlace</button><a class="btn" id="ws" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a><a class="btn" id="pv" href="#">Ver la tarjeta</a></div>
+   </div>
+   <div class="note" id="nfis" hidden>Tarjeta física: escribe el número de serie en la tarjeta impresa. Así podrás comprobarla y descontar su saldo desde el registro.</div>
+  </form>`;
+ const F=['t','f','a','m','l','exp','kind','pay','buyer','note'];
+ const fill=()=>{for(const k of F)$('#'+k).value=st[k]||'';$('#sn').textContent=st.c};fill();
+ const rg=$('#rg'),say=(t,cls)=>{rg.textContent=t;rg.className='rgs'+(cls?' '+cls:'')};
+ const cardOf=()=>{const e=st.exp==='0'?'':saved&&st.exp===savedExp?savedE:addMonths(+st.exp);return{t:st.t,f:st.f,a:st.a,c:st.c,m:st.m,l:st.l,v:validityText(e,st.l),e}};
+ const sig=()=>JSON.stringify([cardOf(),st.kind,st.buyer,st.note].map(x=>typeof x==='object'?Object.assign({},x,{e:undefined}):x).concat(st.exp));
+ function upd(){
+  for(const k of F)st[k]=$('#'+k).value.trim();
+  try{localStorage.setItem('mtfGift2',JSON.stringify(st))}catch(e){}
+  const c=cardOf(),h='#'+cardHash(c),url=BASE+h;
+  $('#vp').textContent=c.v?'En la tarjeta: «'+c.v+'»':'Sin fecha de caducidad en la tarjeta.';
+  $('#out').textContent=url;$('#pv').href=h;$('#ws').href='https://wa.me/?text='+encodeURIComponent((SHARE[st.l]||SHARE.en)+' '+url);
+  const dirty=!saved||saved!==sig(),fis=st.kind==='fisica';
+  $('#sv').textContent=saved?(dirty?'Guardar cambios':'✓ Guardada'):'Guardar en el registro';$('#sv').disabled=!!saved&&!dirty;
+  $('#send').hidden=fis||(!!db&&(!saved||dirty));$('#nfis').hidden=!fis||!saved;
+  $('#pay').disabled=!!saved;$('#nc').hidden=!!saved;
+ }
+ const normAmt=()=>{const v=$('#a').value.trim();if(/^\d+([.,]\d{1,2})?$/.test(v)){$('#a').value=v+' €';upd()}};
+ $('#a').addEventListener('blur',normAmt);
+ $$('.presets button').forEach(b=>b.onclick=()=>{$('#a').value=b.dataset.v+' €';upd();say('')});
+ $('#mf').addEventListener('input',()=>{upd();if(!rg.querySelector('button'))say('')});
+ $('#mf').addEventListener('change',upd);
+ $('#nc').onclick=()=>{st.c=newSerial();$('#sn').textContent=st.c;upd()};
+ $('#nw').onclick=()=>{st=Object.assign({},DEF,{l:st.l,exp:st.exp,c:newSerial()});saved=savedE=savedExp=null;fill();upd();say('');$('#t').focus()};
+ $('#mf').addEventListener('submit',async e=>{e.preventDefault();normAmt();upd();
+  if(!st.t)return say('Escribe para quién es la tarjeta.','bad'),$('#t').focus();
+  if(!(amtNum(st.a)>0)&&!/sesi|session|sitzung/i.test(st.a))return say('Escribe un importe válido (por ejemplo 150 €).','bad'),$('#a').focus();
+  if(!db){say('Sin conexión con el registro: abre la página en Claude con la cuenta del estudio. Puedes enviar el enlace, pero no quedará registrada.','bad');$('#send').hidden=st.kind==='fisica';return}
+  $('#sv').disabled=true;say('Guardando…');
+  const opts={pay:st.pay,kind:st.kind,buyer:st.buyer,note:st.note,edit:!!saved};
+  let r=await regSave(cardOf(),opts);
+  for(let i=0;i<3&&r.state==='taken';i++){st.c=newSerial();$('#sn').textContent=st.c;upd();r=await regSave(cardOf(),opts)}
+  if(r.state==='new'||r.state==='updated'||r.state==='same'){const c0=cardOf();saved=sig();savedE=c0.e;savedExp=st.exp;upd();say(r.state==='new'?'✓ Guardada en el registro con el nº '+st.c+'.'+(st.kind==='fisica'?'':' Ya puedes enviarla.'):'✓ Cambios guardados.','good')}
+  else{$('#sv').disabled=false;say(r.state==='gone'?'Esta tarjeta se ha borrado del registro. Pulsa «Nueva tarjeta».':r.msg||'No se ha podido guardar. Inténtalo de nuevo.','bad')}
+ });
+ $('#cp').onclick=()=>copyText($('#out').textContent,$('#cp'),'Copiar enlace');
+ upd();
+}
+
+
+function invalid(d){
+ const l=d&&T[d.l]?d.l:'es',X={es:['Este enlace no es válido','Los datos de la tarjeta se han modificado o el enlace se ha copiado incompleto. Escríbenos y te enviamos el enlace correcto.','Escribir al estudio'],
+  en:['This link is not valid','The card details have been changed or the link was copied incomplete. Message us and we will send you the right link.','Message the studio'],
+  de:['Dieser Link ist ungültig','Die Kartendaten wurden verändert oder der Link ist unvollständig. Schreib uns und wir schicken dir den richtigen Link.','Dem Studio schreiben']}[l];
+ document.documentElement.lang=l;app.className='';
+ app.innerHTML=`<div class="top"></div><div class="head"><p class="brand">MALLORCA TATTOO FINELINE</p><h1>${esc(X[0])}</h1></div>
+  <section class="result show on bad-link"><p class="msg">${esc(X[1])}</p>
+  <div class="acts"><a class="btn solid" href="${WA}" target="_blank" rel="noopener">${esc(X[2])}</a></div>
+  <div class="foot">MALLORCA TATTOO FINELINE</div><div class="addr">Carrer de la Constitució 27 · Llucmajor</div></section>`;
+}
+
+function route(){
+ reset();
+ let h=location.hash;
+ if(!h){try{const k=JSON.parse(sessionStorage.getItem('mtfLastCard')||'null');if(k&&/^#(s|k|g)-/.test(k.h)&&Date.now()-k.t<15*60e3){h=k.h;try{history.replaceState(null,'',h)}catch(e){}}}catch(e){}}
+ else if(/^#(s|k|g)-/.test(h)){try{sessionStorage.setItem('mtfLastCard',JSON.stringify({h,t:Date.now()}))}catch(e){}}
+ if(h==='#crear')return maker();
+ if(h==='#panel')return panel();
+ let d=null;
+ if(/^#s-/.test(h)){const r=unseal(h);if(!r.ok){invalid(r.d);scrollTo(0,0);if(r.d)staffBar(Object.assign({l:'en'},r.d,{bad:1}));return}d=r.d}
+ else if(/^#[gk]-/.test(h)){d=dec(h);if(d)d.legacy=1}
+ const g=d?Object.assign({l:'en'},d):Object.assign({},SAMPLE);gift(g);scrollTo(0,0);staffBar(g);
+}
+addEventListener('hashchange',route);
+const imgs=['img/front.webp','img/strip.webp','img/stub.webp','img/card-front.webp','img/card-back.webp','img/card-front-blank.webp','img/card-back-blank.webp'].map(src=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=src}));
+Promise.race([Promise.all([document.fonts.ready,...imgs]),new Promise(r=>setTimeout(r,3500))]).then(()=>Promise.all(['500 13px "Cormorant Garamond"','italic 500 15px "Cormorant Garamond"','40px "Herr Von Muellerhoff"','500 40px "Bodoni Moda"'].map(f=>document.fonts.load(f).catch(()=>0)))).finally(route);
+}
+</script>
+</body>
+</html>
