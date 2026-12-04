@@ -298,7 +298,13 @@ function ac(){
  return AC}
 /* iOS solo desbloquea el audio web con un toque completo (touchend/click), no al empezar a arrastrar */
 const UNLOCK=['touchend','pointerup','click','keydown'];
-function unlock(){ac();if(!AC)return;try{const b=AC.createBuffer(1,1,22050),s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);s.start(0)}catch(e){}
+/* iPhone: que la música suene aunque el interruptor de silencio esté activado (iOS 17+) */
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+/* la música empieza con el primer toque del cliente (los navegadores no dejan sonar nada antes) */
+let firstDone=false;
+function firstSound(){if(firstDone||!AC||AC.state!=='running')return;firstDone=true;if(tickOn||!document.getElementById('strip')||app.classList.contains('opened')||app.classList.contains('opening'))return;
+ tickOn=true;const n=cue('tension',{vol:.3,fade:.9});TEN=n;if(n)n.s.onended=()=>{if(TEN===n){TEN=null;tickOn=false}};else tickOn=false}
+function unlock(){ac();if(!AC)return;try{const q=AC.resume();if(q&&q.then)q.then(firstSound,()=>{})}catch(e){}firstSound();try{const b=AC.createBuffer(1,1,22050),s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);s.start(0)}catch(e){}
  if(AC.state==='running')UNLOCK.forEach(ev=>document.removeEventListener(ev,unlock,true))}
 UNLOCK.forEach(ev=>document.addEventListener(ev,unlock,{capture:true,passive:true}));
 document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden){try{const q=AC.suspend();if(q&&q.catch)q.catch(()=>{})}catch(e){}}else{try{const q=AC.resume();if(q&&q.catch)q.catch(()=>{})}catch(e){}UNLOCK.forEach(ev=>document.addEventListener(ev,unlock,{capture:true,passive:true}))}});
