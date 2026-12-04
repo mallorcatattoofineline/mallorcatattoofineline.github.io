@@ -17,6 +17,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Herr+Von+Muellerhoff&family=Italiana&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/front.webp">
+<link rel="preload" as="fetch" href="snd/tension.mp3" crossorigin>
+<link rel="preload" as="fetch" href="snd/reveal.mp3" crossorigin>
 <script>/* guarda el enlace de la tarjeta por si claude.ai recarga la página y pierde lo que va detrás de # */try{if(/^#(s|k|g)-/.test(location.hash))sessionStorage.setItem('mtfLastCard',JSON.stringify({h:location.hash,t:Date.now()}))}catch(e){}</script>
 <style>
 /* VOICE: tender, quiet luxury, a gift handed over in person
@@ -26,7 +28,7 @@
    LAYOUT: one centred stage; message and actions appear below once opened */
 :root{color-scheme:dark;--bg:#2e0c15;--bg2:#5a1826;--ink:#fbeff0;--soft:#ecc2c4;--red:#9d0000}
 *{box-sizing:border-box;min-width:0}
-html,body{min-height:100%}
+html,body{min-height:100%;overscroll-behavior:none}
 body{margin:0;background:radial-gradient(130% 80% at 50% 42%,var(--bg2),var(--bg) 72%) fixed;background-color:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 img{-webkit-touch-callout:none;-webkit-user-drag:none}
 button,a.btn{font:500 15px/1 Jost,sans-serif;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
@@ -66,11 +68,12 @@ h1{font:400 clamp(40px,11vw,58px)/1.05 "Herr Von Muellerhoff",cursive;margin:10p
 .rays.on{opacity:1}
 .rays::after{content:"";position:absolute;inset:0;background:inherit;rotate:7deg;opacity:.5;animation:spinr 22s linear infinite reverse}
 @keyframes spinr{to{rotate:360deg}}
-.env{position:absolute;left:50%;bottom:46px;width:var(--w);aspect-ratio:100/62;translate:-50% 0;filter:drop-shadow(0 18px 22px rgba(0,0,0,.45));animation:float 5s ease-in-out infinite}
+.env{position:absolute;left:50%;bottom:46px;width:var(--w);aspect-ratio:100/62;translate:-50% 0;filter:drop-shadow(0 18px 22px rgba(0,0,0,.45))}
 @keyframes float{0%,100%{transform:translateY(0) rotate(-.5deg)}50%{transform:translateY(-5px) rotate(.5deg)}}
 .env>*{position:absolute;left:0;width:100%}
 .env{cursor:pointer;transition:scale .55s cubic-bezier(.3,1.6,.5,1)}
 .env.ready{cursor:default}
+.stage{touch-action:none} /* el sobre no se mueve ni arrastra la página al poner el dedo */
 
 .env::after{content:"";position:absolute;inset:0;border-radius:2px;box-shadow:0 0 26px 6px rgba(255,205,212,.55);animation:pls 2.4s ease-in-out infinite;pointer-events:none}
 .env.ready::after{display:none}
@@ -303,10 +306,11 @@ try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 /* la música empieza con el primer toque del cliente (los navegadores no dejan sonar nada antes) */
 let firstDone=false;
 function firstSound(){if(firstDone||!AC||AC.state!=='running')return;firstDone=true;if(tickOn||!document.getElementById('strip')||app.classList.contains('opened')||app.classList.contains('opening'))return;
- tickOn=true;const n=cue('tension',{vol:.3,fade:.9});TEN=n;if(n)n.s.onended=()=>{if(TEN===n){TEN=null;tickOn=false}};else tickOn=false}
+ tickOn=true;const go=()=>{if(!tickOn||TEN||REV)return;const n=cue('tension',{vol:.3,fade:.9});TEN=n;if(n)n.s.onended=()=>{if(TEN===n){TEN=null;tickOn=false}}};go();if(!TEN)whenCue('tension',4000).then(go)}
 function unlock(){ac();if(!AC)return;try{const q=AC.resume();if(q&&q.then)q.then(firstSound,()=>{})}catch(e){}firstSound();try{const b=AC.createBuffer(1,1,22050),s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);s.start(0)}catch(e){}
  if(AC.state==='running')UNLOCK.forEach(ev=>document.removeEventListener(ev,unlock,true))}
 UNLOCK.forEach(ev=>document.addEventListener(ev,unlock,{capture:true,passive:true}));
+setTimeout(()=>{try{ac()}catch(e){}},0);
 document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden){try{const q=AC.suspend();if(q&&q.catch)q.catch(()=>{})}catch(e){}}else{try{const q=AC.resume();if(q&&q.catch)q.catch(()=>{})}catch(e){}UNLOCK.forEach(ev=>document.addEventListener(ev,unlock,{capture:true,passive:true}))}});
 const NOTE=n=>440*Math.pow(2,n/12);           /* n = semitonos desde La4 */
 const PENTA=[0,2,4,7,9];                       /* Re Mi Fa# La Si */
@@ -341,9 +345,13 @@ function warm(freqs,t,{att=.4,hold=.6,rel=2.6,vol=.03,from=500,to=2200}={}){cons
 /* ---------- banda sonora original MTF: piezas renderizadas con piano y cuerdas reales (VSCO 2, dominio público) ---------- */
 const CUE={},LULL_T=[0,.62,1.2,1.8,2.95,3.55,5.6,6.2,6.75,7.4,8.25,8.95,9.6,10.4];
 let TEN=null,REV=null,LUL=[],lulTimers=[],tickOn=false,revT0=0;const LO=7.6;
-(async()=>{try{const OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;const oc=new OC(2,44100,44100);
+/* las cuatro pistas se cargan a la vez nada más abrir (antes una detrás de otra) */
+const CUEP={};
+try{const OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;const oc=new OC(2,44100,44100);
  const dec=b=>new Promise((res,rej)=>{const p=oc.decodeAudioData(b,res,rej);if(p&&p.then)p.then(res,rej)});
- for(const n of ['reveal','flip','tension','lull']){try{CUE[n]=await dec(await (await fetch('snd/'+n+'.mp3')).arrayBuffer())}catch(e){}}}catch(e){}})();
+ for(const n of ['tension','reveal','flip','lull'])CUEP[n]=fetch('snd/'+n+'.mp3').then(r=>r.arrayBuffer()).then(dec).then(b=>CUE[n]=b).catch(()=>null)}catch(e){}
+/* si una pista aún no está lista cuando hace falta, se espera un poco en vez de quedarse en silencio */
+const whenCue=(n,ms)=>CUE[n]?Promise.resolve(CUE[n]):Promise.race([CUEP[n]||Promise.resolve(null),new Promise(r=>setTimeout(()=>r(null),ms))]);
 function cue(n,{vol=1,at=0,fade=0}={}){const a=ac();if(!a||!CUE[n])return null;const t=a.currentTime+at,s=a.createBufferSource(),g=a.createGain();s.buffer=CUE[n];
  if(fade){g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+fade)}else g.gain.setValueAtTime(vol,t);s.connect(g);g.connect(BUS);s.start(t);return{s,g}}
 function fadeOut(n,d=.6){if(!n||!AC)return;try{const t=AC.currentTime;n.g.gain.cancelScheduledValues(t);n.g.gain.setValueAtTime(Math.max(n.g.gain.value,.0002),t);n.g.gain.exponentialRampToValueAtTime(.0001,t+d);n.s.stop(t+d+.05)}catch(e){}}
@@ -352,12 +360,12 @@ const SFX={
  /* papel, discreto */
  grain(k){if(!AC||AC.state!=='running')return;const a=AC;const t=a.currentTime;noiseBurst(t,{f:1500+Math.random()*3000,q:.9,vol:.03+.12*k,dur:.02+Math.random()*.035,pan:rp()*.3,wet:.06});if(Math.random()<.35)noiseBurst(t+.004,{f:320+Math.random()*300,q:1.4,vol:.035+.06*k,dur:.03,wet:0})},
  /* al empezar a rasgar, las cuerdas aparecen muy despacio */
- tearTick(i){if(tickOn||!AC||AC.state!=='running')return;tickOn=true;TEN=cue('tension',{vol:.32,fade:.4})},
+ tearTick(i){if(tickOn||!AC||AC.state!=='running')return;tickOn=true;TEN=cue('tension',{vol:.32,fade:.4});if(!TEN)whenCue('tension',4000).then(()=>{if(tickOn&&!TEN&&!REV)TEN=cue('tension',{vol:.32,fade:.6})})},
  cancel(){tickOn=false;fadeOut(TEN,.8);TEN=null},
  /* fin del rasgado: solo el chasquido del papel */
  pop(){if(!AC||AC.state!=='running')return;const a=AC;noiseBurst(a.currentTime,{type:'highpass',f:2400,vol:.06,dur:.05,wet:.3})},
  /* la apertura completa (piano y cuerdas), sincronizada con la animación */
- reveal(){tickOn=false;fadeOut(TEN,1.6);TEN=null;fadeOut(REV,.3);REV=cue('reveal',{vol:.95});revT0=performance.now()},
+ reveal(){tickOn=false;fadeOut(TEN,1.6);TEN=null;fadeOut(REV,.3);REV=cue('reveal',{vol:.95});revT0=performance.now();if(!REV){const t0=revT0;whenCue('reveal',4000).then(()=>{if(!REV&&revT0===t0&&document.getElementById('card')){REV=cue('reveal',{vol:.95});revT0=performance.now()}})}},
  riser(){},bloom(){},flourish(){},settle(){},
  flip(){const a=ac();if(!a)return;noiseBurst(a.currentTime,{f:350,f2:1800,q:.9,vol:.04,dur:.36,wet:.4,pan:rp()*.5});cue('flip',{vol:.42})},
  /* nana: el tema en piano solo; cada nota enciende un destello */
