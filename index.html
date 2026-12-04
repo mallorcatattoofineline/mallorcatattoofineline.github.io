@@ -73,6 +73,7 @@ h1{font:400 clamp(40px,11vw,58px)/1.05 "Herr Von Muellerhoff",cursive;margin:10p
 .env>*{position:absolute;left:0;width:100%}
 .env{cursor:pointer;transition:scale .55s cubic-bezier(.3,1.6,.5,1)}
 .env.ready{cursor:default}
+.env{transform:perspective(1100px) rotateX(var(--erx,0deg)) rotateY(var(--ery,0deg))} /* inclinación 3D con el dedo */
 .stage{touch-action:none} /* el sobre no se mueve ni arrastra la página al poner el dedo */
 
 .env::after{content:"";position:absolute;inset:0;border-radius:2px;box-shadow:0 0 26px 6px rgba(255,205,212,.55);animation:pls 2.4s ease-in-out infinite;pointer-events:none}
@@ -636,6 +637,17 @@ function tear(d){
  function auto(){const s=tp,t0=performance.now();(function f(n){const k=Math.min(1,(n-t0)/380);tp=s+(1-s)*(1-(1-k)**2);kick();if(k<1&&!done)requestAnimationFrame(f)})(t0)}
  /* primer paso: el sobre aparece del revés; un toque (que siempre activa el sonido en el móvil) le da la vuelta */
  const eback=$('#eback');
+ /* el sobre se inclina en 3D bajo el dedo, como la tarjeta, pero sin darse la vuelta; al soltar vuelve suave a su sitio (sin moverse solo) */
+ const stageEl=$('#stage');let erx=0,ery=0,evx=0,evy=0,etx=0,ety=0,eDown=false;
+ function eAim(e){const r=envEl.getBoundingClientRect();if(!r.width)return;const px=Math.max(-.6,Math.min(.6,(e.clientX-r.left)/r.width-.5)),py=Math.max(-.6,Math.min(.6,(e.clientY-r.top)/r.height-.5));ety=px*28;etx=-py*24}
+ function eFrame(){if(done||envEl.parentNode!==stageEl){envEl.style.removeProperty('--erx');envEl.style.removeProperty('--ery');return}
+  const still=drag||turning,tx=still?0:etx,ty=still?0:ety;
+  evx+=(tx-erx)*.12;evx*=.76;erx+=evx;evy+=(ty-ery)*.12;evy*=.76;ery+=evy;
+  envEl.style.setProperty('--erx',erx.toFixed(2)+'deg');envEl.style.setProperty('--ery',ery.toFixed(2)+'deg');requestAnimationFrame(eFrame)}
+ if(!RM)requestAnimationFrame(eFrame);
+ stageEl.addEventListener('pointerdown',e=>{if(drag)return;eDown=true;eAim(e)});
+ stageEl.addEventListener('pointermove',e=>{if(drag)return;if(eDown||e.pointerType==='mouse')eAim(e)});
+ ['pointerup','pointercancel','pointerleave'].forEach(ev=>stageEl.addEventListener(ev,()=>{eDown=false;etx=ety=0}));
  function turn(){if(ready||turning)return;turning=true;unlock();feel([12,30,20]);eback.classList.remove('press');const sl=eback.querySelector('.seal');if(sl)breakSeal(sl);SFX.seal();
   const half=RM?1:240,P='perspective(1000px) ';
   wait(260).then(()=>envEl.animate([{transform:P+'rotateY(0)'},{transform:P+'rotateY(90deg)'}],{duration:half,easing:'cubic-bezier(.5,0,.9,.6)'}).finished).then(()=>{
