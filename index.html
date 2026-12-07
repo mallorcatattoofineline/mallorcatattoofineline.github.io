@@ -603,7 +603,7 @@ function gift(d){
   </div>
   <section class="result" id="res" aria-live="polite">
    <p class="tap">${esc(L.tap)}</p>
-   ${d.m?`<p class="msg">${esc(d.m)}</p>`:''}${d.f?`<p class="who">${esc(L.from)} ${esc(d.f)}</p>`:''}
+   ${d.m?`<p class="msg">${esc(d.m)}</p>${d.f?`<p class="who">${esc(L.from)} ${esc(d.f)}</p>`:''}`:''}
    <p class="valid">${esc(d.v||'')}</p>
    <div class="acts"><button class="solid" id="bookBtn" aria-expanded="false" aria-controls="book">${esc(L.book)}</button><button id="again">${esc(L.again)}</button><button id="shareBtn">${esc(L.share)}</button></div>
    <div class="book" id="book" hidden><p>${esc(L.ask)}</p>
