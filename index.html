@@ -937,7 +937,7 @@ function qrImage(url,l){
  if(qrCache.has(url))return qrCache.get(url);
  const p=(async()=>{
   if(qrcode.stringToBytesFuncs&&qrcode.stringToBytesFuncs['UTF-8'])qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];
-  const q=qrcode(0,'L');q.addData(url);q.make();
+  const q=qrcode(0,'L'),i=url.indexOf('#')+1,rest=url.slice(i);if(i>0&&/^[0-9a-z.\-]+$/i.test(rest)){q.addData(url.slice(0,i).toUpperCase(),'Byte');q.addData(rest.toUpperCase(),'Alphanumeric')}else q.addData(url);q.make();
   try{await Promise.race([Promise.all(['40px Italiana','italic 500 40px "Cormorant Garamond"'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,2500))])}catch(_){}
   const T=QR_TXT[l]||QR_TXT.en,W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
   const sp=(px)=>{if('letterSpacing' in g)g.letterSpacing=px};
@@ -945,13 +945,8 @@ function qrImage(url,l){
   g.textAlign='center';g.textBaseline='alphabetic';
   g.fillStyle='#a3242b';g.font='30px Italiana, "Cormorant Garamond", serif';sp('8px');g.fillText('MALLORCA TATTOO FINELINE',W/2,235);sp('0px');
   const n=q.getModuleCount(),cell=Math.floor(700/n),qs=cell*n,x0=Math.round((W-qs)/2),y0=330,ink='#3b1a1f';
-  const rr=(x,y,w,r)=>{g.beginPath();if(g.roundRect)g.roundRect(x,y,w,w,r);else g.rect(x,y,w,w)};
-  const eye=(r,c)=>(r<7&&c<7)||(r<7&&c>=n-7)||(r>=n-7&&c<7);
   g.fillStyle=ink;
-  for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(!eye(r,c)&&q.isDark(r,c)){g.beginPath();g.arc(x0+c*cell+cell/2,y0+r*cell+cell/2,cell*.44,0,Math.PI*2);g.fill()}
-  for(const [r,c] of [[0,0],[0,n-7],[n-7,0]]){const x=x0+c*cell,y=y0+r*cell;
-   g.lineWidth=cell;g.strokeStyle=ink;rr(x+cell/2,y+cell/2,cell*6,cell*1.9);g.stroke();
-   rr(x+cell*2,y+cell*2,cell*3,cell*.9);g.fill()}
+  for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))g.fillRect(x0+c*cell,y0+r*cell,cell,cell);
   const yb=y0+qs;
   g.fillStyle='#5e2a31';g.font='italic 500 48px "Cormorant Garamond", serif';g.fillText(T[1],W/2,yb+125);
   const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
@@ -1211,7 +1206,7 @@ function invalid(d){
 
 function route(){
  reset();
- let h=location.hash;
+ let h=location.hash;if(/^#[sSkKgG]-/.test(h)&&/[A-Z]/.test(h)){h=h.toLowerCase();try{history.replaceState(null,'',h)}catch(e){}} /* el QR del registro escribe el enlace en mayúsculas (QR menos denso) */
  if(!h){try{const k=JSON.parse(sessionStorage.getItem('mtfLastCard')||'null');if(k&&/^#(s|k|g)-/.test(k.h)&&Date.now()-k.t<15*60e3){h=k.h;try{history.replaceState(null,'',h)}catch(e){}}}catch(e){}}
  else if(/^#(s|k|g)-/.test(h)){try{sessionStorage.setItem('mtfLastCard',JSON.stringify({h,t:Date.now()}))}catch(e){}}
  if(h==='#crear')return maker();
