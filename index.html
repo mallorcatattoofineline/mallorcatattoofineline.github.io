@@ -50,6 +50,7 @@ main.opening .head,main.opening .top .langs{opacity:0}
 main.opened h1,main.opened .sub{display:none}
 .brand{font:400 12px/1 Italiana,serif;letter-spacing:.42em;padding-left:.42em;color:var(--soft);text-align:center;margin:6px 0 0}
 h1{font:400 clamp(40px,11vw,58px)/1.05 "Herr Von Muellerhoff",cursive;margin:10px 0 0;text-align:center;color:#fff;text-wrap:balance;text-shadow:0 0 24px rgba(255,180,190,.35)}
+h1.gt{font:italic 500 clamp(32px,9vw,44px)/1.1 "Cormorant Garamond",Georgia,serif;letter-spacing:.01em;margin-top:8px;padding:0 6px}
 .sub{font:500 11px/1 Jost;letter-spacing:.24em;text-transform:uppercase;color:var(--soft);opacity:.8;margin-top:6px}
 .mute{width:40px;height:40px;min-height:0;padding:0;border-radius:50%;background:rgba(0,0,0,.18);border-color:rgba(255,255,255,.22);font-size:16px;margin-left:auto}
 .langs{display:flex;gap:4px;padding:3px;border-radius:999px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.14);transition:opacity .45s}
@@ -64,6 +65,7 @@ h1{font:400 clamp(40px,11vw,58px)/1.05 "Herr Von Muellerhoff",cursive;margin:10p
 
 <style>
 .stage{--w:min(80vw,480px,calc((100vh - 250px)/1.05));position:relative;width:min(92vw,520px);height:calc(var(--w)*.62*1.42 + 46px);margin-top:6px}
+main:not(.opened) .stage{margin-top:calc(46px - var(--w)*.26)}
 .rays{position:absolute;left:50%;top:60%;width:780px;height:780px;translate:-50% -50%;background:repeating-conic-gradient(rgba(255,214,214,0) 0 6deg,rgba(255,226,226,.32) 8.5deg 10deg,rgba(255,214,214,0) 12.5deg 19deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 60%);mask:radial-gradient(circle,#000 0,transparent 60%);opacity:0;pointer-events:none;transition:opacity .9s;animation:spinr 14s linear infinite}
 .rays.on{opacity:1}
 .rays::after{content:"";position:absolute;inset:0;background:inherit;rotate:7deg;opacity:.5;animation:spinr 22s linear infinite reverse}
@@ -269,7 +271,7 @@ button:disabled{opacity:.55;cursor:default}
 .qr-acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.maker .qrbox .tg{flex:none;min-width:170px}
 .qr-hint{font-size:12px;color:#8d6d71;margin:0;text-align:center;max-width:300px;line-height:1.4}
 /* ordenador: todo un poco más grande */
-@media (min-width:900px) and (min-height:720px){.stage{--w:min(44vw,600px,calc((100vh - 250px)/1.05));width:min(92vw,660px)}.result{width:min(92vw,620px)}h1{font-size:74px}.brand{font-size:14px}.tap{font-size:15.5px}.msg{font-size:26px}.foot{font-size:13px}.hint{font-size:15.5px}}
+@media (min-width:900px) and (min-height:720px){.stage{--w:min(44vw,600px,calc((100vh - 250px)/1.05));width:min(92vw,660px)}.result{width:min(92vw,620px)}h1{font-size:74px}h1.gt{font-size:58px}.brand{font-size:14px}.tap{font-size:15.5px}.msg{font-size:26px}.foot{font-size:13px}.hint{font-size:15.5px}}
 </style>
 
 <script>/* qrcode-generator 2.0.4 · (c) Kazuhiko Arase · licencia MIT · genera el QR en el propio navegador, sin enviar el enlace a ningún servicio */
@@ -582,7 +584,7 @@ function gift(d){
  app.innerHTML=`
   <div class="top">${d.demo?`<div class="langs" role="group" aria-label="Idioma · Language · Sprache">${['es','en','de'].map(k=>`<button data-l="${k}" aria-pressed="${k===d.l}">${k.toUpperCase()}</button>`).join('')}</div>`:''}<button class="mute" id="mute" aria-label="Sonido">♪</button></div>
   <div class="head"><p class="brand">MALLORCA TATTOO FINELINE</p>
-  <h1>${esc(L.h)}</h1><div class="sub">${esc(L.s)}</div></div>
+  <h1 class="gt">${esc(L.h)}</h1><div class="sub">${esc(L.s)}</div></div>
   <div class="stage" id="stage">
    <div class="rays" id="rays"></div><div class="halo" id="halo"></div>
    <div class="env" id="env">
